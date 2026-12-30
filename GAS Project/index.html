@@ -448,6 +448,13 @@
             color: var(--ink);
         }
 
+        #scr-home.active {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 172px);
+            min-height: calc(100dvh - 172px);
+        }
+
         /* Kartu pilihan game — Carousel Swipe Kanan-Kiri */
         .game-grid {
             display: flex;
@@ -457,8 +464,8 @@
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
-            margin: 0 -16px;
-            padding: 8px 34px 20px;
+            margin: auto -16px;
+            padding: 12px 9% 20px;
             cursor: grab;
         }
 
