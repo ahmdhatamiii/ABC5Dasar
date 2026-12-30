@@ -309,7 +309,7 @@ var ATURAN_MAIN = {
     'Pemain berebutan menyebutkan kata secara lisan, tidak boleh sama!',
     'Pemain yang menjawab benar dan bukan yang terakhir mendapat 1 poin.',
     'Pemain yang menjawab terakhir atau tidak menjawab sama sekali tidak mendapat poin (0 poin).',
-    'Centang pemain yang berhasil menjawab di layar sebelum lanjut ke ronde berikutnya (5–20 ronde).',
+    'Centang pemain yang berhasil menjawab (+1 poin). Permainan langsung selesai saat ada pemain yang duluan mencapai target nilai sempurna (5, 10, 15, atau 20 poin)!',
     'Di akhir permainan, pemain dengan poin paling rendah mendapat hukuman Truth or Dare!'
   ],
   impostor: [
