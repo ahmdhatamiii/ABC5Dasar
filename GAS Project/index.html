@@ -448,53 +448,78 @@
             color: var(--ink);
         }
 
-        /* Kartu pilihan game — Bento dengan aksen per game */
+        /* Kartu pilihan game — Carousel Swipe Kanan-Kiri */
         .game-grid {
             display: flex;
-            flex-direction: column;
-            gap: 12px;
+            flex-direction: row;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin: 0 -16px;
+            padding: 8px 34px 20px;
+            cursor: grab;
+        }
+
+        .game-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .game-grid.dragging {
+            cursor: grabbing;
+            scroll-snap-type: none;
         }
 
         .game-card {
             --g-from: #6366F1;
             --g-to: #8B5CF6;
-            --g-glow: rgba(99, 102, 241, 0.28);
-            width: 100%;
+            --g-glow: rgba(99, 102, 241, 0.30);
+            flex: 0 0 82%;
+            scroll-snap-align: center;
+            scroll-snap-stop: always;
+            min-height: 286px;
             text-align: left;
             display: flex;
-            gap: 14px;
-            align-items: center;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
             background: var(--surface);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--line);
-            border-radius: var(--r-lg);
-            padding: 16px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--line);
+            border-radius: var(--r-xl);
+            padding: 22px;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: all var(--t);
+            transition: transform .26s cubic-bezier(.22, 1, .36, 1), opacity .26s ease, border-color .22s ease, box-shadow .22s ease;
             position: relative;
             overflow: hidden;
+            transform: scale(0.94);
+            opacity: .76;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .game-card.is-active {
+            transform: scale(1);
+            opacity: 1;
+            border-color: var(--g-from);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22), 0 0 0 1px var(--g-from);
         }
 
         .game-card::before {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(240px 120px at 0% 50%, var(--g-glow), transparent 72%);
-            opacity: .38;
+            background: radial-gradient(280px 200px at 85% 0%, var(--g-glow), transparent 72%);
+            opacity: .55;
             transition: opacity var(--t);
             pointer-events: none;
         }
 
-        .game-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--g-from);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--g-from);
-        }
-
-        .game-card:hover::before {
-            opacity: .68;
+        .game-card.is-active::before {
+            opacity: .85;
         }
 
         .game-card:focus-visible {
@@ -503,54 +528,63 @@
         }
 
         .game-card:active {
-            transform: scale(0.985);
+            transform: scale(0.97);
         }
 
         #gc-abc5 {
             --g-from: #6366F1;
             --g-to: #8B5CF6;
-            --g-glow: rgba(99, 102, 241, 0.30);
+            --g-glow: rgba(99, 102, 241, 0.34);
         }
 
         #gc-impostor {
             --g-from: #F43F5E;
             --g-to: #E11D48;
-            --g-glow: rgba(244, 63, 94, 0.28);
+            --g-glow: rgba(244, 63, 94, 0.32);
         }
 
         #gc-tebakgambar {
             --g-from: #F59E0B;
             --g-to: #EA580C;
-            --g-glow: rgba(245, 158, 11, 0.28);
+            --g-glow: rgba(245, 158, 11, 0.32);
         }
 
         #gc-ulartangga {
             --g-from: #10B981;
             --g-to: #0D9488;
-            --g-glow: rgba(16, 185, 129, 0.28);
+            --g-glow: rgba(16, 185, 129, 0.32);
+        }
+
+        .gc-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
         }
 
         .gc-ico {
-            width: 52px;
-            height: 52px;
+            width: 62px;
+            height: 62px;
             flex-shrink: 0;
-            border-radius: 16px;
-            display: grid;
-            place-items: center;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             background: linear-gradient(135deg, var(--g-from), var(--g-to));
-            box-shadow: 0 8px 18px var(--g-glow);
-            position: relative;
-            z-index: 1;
+            box-shadow: 0 10px 24px var(--g-glow);
             transition: transform var(--t);
         }
 
-        .game-card:hover .gc-ico {
-            transform: scale(1.06) rotate(-2deg);
+        .game-card.is-active .gc-ico {
+            transform: rotate(-3deg);
         }
 
         .gc-ico svg {
-            width: 24px;
-            height: 24px;
+            width: 30px;
+            height: 30px;
             stroke: #FFFFFF;
             stroke-width: 2;
             fill: none;
@@ -559,8 +593,7 @@
         }
 
         .gc-txt {
-            flex: 1;
-            min-width: 0;
+            width: 100%;
             position: relative;
             z-index: 1;
         }
@@ -568,58 +601,128 @@
         .gc-txt b {
             display: block;
             font-family: 'Outfit', sans-serif;
-            font-size: 16.5px;
-            font-weight: 700;
-            letter-spacing: -.2px;
-            margin-bottom: 3px;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.4px;
+            margin-bottom: 6px;
             color: var(--ink);
+            line-height: 1.15;
         }
 
         .gc-txt span {
             display: block;
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: var(--muted);
-            line-height: 1.45;
-        }
-
-        .gc-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 6px;
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
+            line-height: 1.5;
         }
 
         .gc-tag {
             font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 700;
-            letter-spacing: .3px;
+            letter-spacing: .4px;
             color: var(--ink-2);
             background: var(--bg-soft);
-            padding: 4px 9px;
+            padding: 5px 11px;
             border-radius: 999px;
             border: 1px solid var(--line-strong);
             text-transform: uppercase;
             white-space: nowrap;
         }
 
-        .gc-arrow {
-            width: 16px;
-            height: 16px;
-            stroke: var(--muted);
-            stroke-width: 2.2;
+        .gc-cta {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--g-from), var(--g-to));
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 14px;
+            box-shadow: 0 8px 20px var(--g-glow);
+            position: relative;
+            z-index: 1;
+        }
+
+        .gc-cta svg {
+            width: 17px;
+            height: 17px;
+            stroke: currentColor;
+            stroke-width: 2.4;
             fill: none;
             stroke-linecap: round;
             stroke-linejoin: round;
-            transition: transform var(--t), stroke var(--t);
         }
 
-        .game-card:hover .gc-arrow {
-            transform: translateX(3px);
-            stroke: var(--g-from);
+        .gc-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 2px;
+        }
+
+        .gc-nav-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: var(--ink-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .gc-nav-btn:hover {
+            border-color: var(--brand-2);
+            color: var(--ink);
+            background: var(--brand-soft);
+        }
+
+        .gc-nav-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2.3;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .gc-dots {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .gc-dots button {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: var(--line-strong);
+            cursor: pointer;
+            transition: all .24s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .gc-dots button.on {
+            width: 24px;
+            background: var(--brand-2);
+        }
+
+        .gc-swipe-hint {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--muted);
+            margin: 8px 0 0;
+            font-weight: 500;
         }
 
         /* ---------- FORM ---------- */
@@ -2706,77 +2809,92 @@
                 <p class="lead">Empat mini-game seru buat nongkrong bareng. Cukup satu HP dioper bergiliran, langsung
                     gas main.</p>
 
-                <div class="game-grid">
-                    <button class="game-card" id="gc-abc5">
-                        <span class="gc-ico"><svg viewBox="0 0 24 24">
-                                <path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
-                                <path d="M14 3v5h5M8 13h8M8 17h5" />
-                            </svg></span>
+                <div class="game-grid" id="gameCarousel">
+                    <button class="game-card is-active" id="gc-abc5">
+                        <span class="gc-top">
+                            <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                    <path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+                                    <path d="M14 3v5h5M8 13h8M8 17h5" />
+                                </svg></span>
+                            <span class="gc-tag">2–8 org</span>
+                        </span>
                         <span class="gc-txt">
                             <b>ABC 5 Dasar</b>
-                            <span>Kategori plus huruf acak. Adu cepat sebut kata sebelum waktu habis.</span>
+                            <span>Kategori plus huruf acak anti-ulang. Adu cepat sebut kata sebelum waktu habis!</span>
                         </span>
-                        <span class="gc-right">
-                            <span class="gc-tag">2-8 org</span>
-                            <svg class="gc-arrow" viewBox="0 0 24 24">
-                                <path d="M9 18l6-6-6-6" />
-                            </svg>
-                        </span>
+                        <span class="gc-cta">Mainkan Sekarang <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
                     </button>
 
                     <button class="game-card" id="gc-impostor">
-                        <span class="gc-ico"><svg viewBox="0 0 24 24">
-                                <circle cx="9" cy="8" r="3.2" />
-                                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-                                <path d="M17 4l4 4-4 4" />
-                                <path d="M21 8h-6" />
-                            </svg></span>
+                        <span class="gc-top">
+                            <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                    <circle cx="9" cy="8" r="3.2" />
+                                    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                                    <path d="M17 4l4 4-4 4" />
+                                    <path d="M21 8h-6" />
+                                </svg></span>
+                            <span class="gc-tag">4–12 org</span>
+                        </span>
                         <span class="gc-txt">
                             <b>Impostor</b>
-                            <span>Satu orang dapat kata beda. Debat &amp; cari siapa yang menyamar.</span>
+                            <span>Ada penyusup &amp; Mr. White! Balik kartu rahasia, debat, lalu voting rahasia.</span>
                         </span>
-                        <span class="gc-right">
-                            <span class="gc-tag">4-12 org</span>
-                            <svg class="gc-arrow" viewBox="0 0 24 24">
-                                <path d="M9 18l6-6-6-6" />
-                            </svg>
-                        </span>
+                        <span class="gc-cta">Mainkan Sekarang <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
                     </button>
 
                     <button class="game-card" id="gc-tebakgambar">
-                        <span class="gc-ico"><svg viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="16" rx="2" />
-                                <circle cx="8.5" cy="9.5" r="1.8" />
-                                <path d="M3 16l5-4 4 3 3-3 6 5" />
-                            </svg></span>
+                        <span class="gc-top">
+                            <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="16" rx="2" />
+                                    <circle cx="8.5" cy="9.5" r="1.8" />
+                                    <path d="M3 16l5-4 4 3 3-3 6 5" />
+                                </svg></span>
+                            <span class="gc-tag">1–8 org</span>
+                        </span>
                         <span class="gc-txt">
                             <b>Tebak Gambar</b>
-                            <span>Ilustrasi muncul satu per satu. Siapa paling cepat nebak, dia menang.</span>
+                            <span>Ilustrasi muncul satu per satu. Siapa paling cepat nebak di meja, dia menang!</span>
                         </span>
-                        <span class="gc-right">
-                            <span class="gc-tag">1-8 org</span>
-                            <svg class="gc-arrow" viewBox="0 0 24 24">
-                                <path d="M9 18l6-6-6-6" />
-                            </svg>
-                        </span>
+                        <span class="gc-cta">Mainkan Sekarang <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
                     </button>
 
                     <button class="game-card" id="gc-ulartangga">
-                        <span class="gc-ico"><svg viewBox="0 0 24 24">
-                                <path d="M5 21V3M11 21V3M5 6h6M5 11h6M5 16h6M16 3c8 0-4 8 2 11s3 7-2 7" />
-                            </svg></span>
+                        <span class="gc-top">
+                            <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                    <path d="M5 21V3M11 21V3M5 6h6M5 11h6M5 16h6M16 3c8 0-4 8 2 11s3 7-2 7" />
+                                </svg></span>
+                            <span class="gc-tag">2–8 org</span>
+                        </span>
                         <span class="gc-txt">
                             <b>Ular Tangga</b>
-                            <span>Lempar dadu, kejar petak 100. Kena ular? Siap-siap Truth or Dare!</span>
+                            <span>Lempar dadu, kejar petak 100. Kena ular? Siap-siap hukuman Truth or Dare!</span>
                         </span>
-                        <span class="gc-right">
-                            <span class="gc-tag">2-8 org</span>
-                            <svg class="gc-arrow" viewBox="0 0 24 24">
-                                <path d="M9 18l6-6-6-6" />
-                            </svg>
-                        </span>
+                        <span class="gc-cta">Mainkan Sekarang <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg></span>
                     </button>
                 </div>
+
+                <div class="gc-nav">
+                    <button class="gc-nav-btn" id="gcPrev" type="button" aria-label="Game sebelumnya">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="gc-dots" id="gcDots" aria-label="Pilih kartu game"></div>
+                    <button class="gc-nav-btn" id="gcNext" type="button" aria-label="Game berikutnya">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M9 18l6-6-6-6" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="gc-swipe-hint">Geser kanan / kiri untuk memilih permainan</p>
 
                 <div class="card" style="margin-top:18px">
                     <h2>Siap main?</h2>
@@ -5390,10 +5508,90 @@
                 });
 
                 // --- home
-                $('gc-abc5').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('abc5'); });
-                $('gc-impostor').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('impostor'); });
-                $('gc-tebakgambar').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('tebakgambar'); });
-                $('gc-ulartangga').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('ulartangga'); });
+                var carouselDrag = false;
+                (function initCarousel() {
+                    var track = $('gameCarousel');
+                    var cards = track ? Array.prototype.slice.call(track.querySelectorAll('.game-card')) : [];
+                    var dotsWrap = $('gcDots');
+                    if (!track || cards.length === 0 || !dotsWrap) return;
+
+                    var aktifIdx = 0;
+                    dotsWrap.innerHTML = '';
+                    var dots = cards.map(function (c, i) {
+                        var d = el('button');
+                        d.type = 'button';
+                        d.setAttribute('aria-label', 'Pilih game ' + (i + 1));
+                        if (i === 0) d.className = 'on';
+                        d.addEventListener('click', function () {
+                            sfx('tap');
+                            keKartu(i);
+                        });
+                        dotsWrap.appendChild(d);
+                        return d;
+                    });
+
+                    function setAktif(idx) {
+                        aktifIdx = idx;
+                        cards.forEach(function (c, i) { c.classList.toggle('is-active', i === idx); });
+                        dots.forEach(function (d, i) { d.classList.toggle('on', i === idx); });
+                    }
+
+                    function keKartu(idx) {
+                        if (idx < 0) idx = cards.length - 1;
+                        if (idx >= cards.length) idx = 0;
+                        var card = cards[idx];
+                        var left = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
+                        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                        setAktif(idx);
+                    }
+
+                    var raf = null;
+                    track.addEventListener('scroll', function () {
+                        if (raf) return;
+                        raf = requestAnimationFrame(function () {
+                            raf = null;
+                            var center = track.scrollLeft + track.clientWidth / 2;
+                            var best = 0, bestDist = Infinity;
+                            cards.forEach(function (c, i) {
+                                var cCenter = c.offsetLeft + c.clientWidth / 2;
+                                var dist = Math.abs(center - cCenter);
+                                if (dist < bestDist) { bestDist = dist; best = i; }
+                            });
+                            if (best !== aktifIdx) setAktif(best);
+                        });
+                    }, { passive: true });
+
+                    // Dukungan geser pakai mouse di desktop
+                    var down = false, startX = 0, startScroll = 0;
+                    track.addEventListener('mousedown', function (e) {
+                        down = true; carouselDrag = false;
+                        startX = e.pageX; startScroll = track.scrollLeft;
+                        track.classList.add('dragging');
+                    });
+                    window.addEventListener('mousemove', function (e) {
+                        if (!down) return;
+                        var dx = e.pageX - startX;
+                        if (Math.abs(dx) > 8) carouselDrag = true;
+                        track.scrollLeft = startScroll - dx;
+                    });
+                    window.addEventListener('mouseup', function () {
+                        if (!down) return;
+                        down = false;
+                        track.classList.remove('dragging');
+                        if (carouselDrag) {
+                            keKartu(aktifIdx);
+                            setTimeout(function () { carouselDrag = false; }, 60);
+                        }
+                    });
+
+                    $('gcPrev').addEventListener('click', function () { sfx('tap'); keKartu(aktifIdx - 1); });
+                    $('gcNext').addEventListener('click', function () { sfx('tap'); keKartu(aktifIdx + 1); });
+                })();
+
+                $('gc-abc5').addEventListener('click', function () { if (carouselDrag) return; audioCtx(); sfx('tap'); bukaSetup('abc5'); });
+                $('gc-impostor').addEventListener('click', function () { if (carouselDrag) return; audioCtx(); sfx('tap'); bukaSetup('impostor'); });
+                $('gc-tebakgambar').addEventListener('click', function () { if (carouselDrag) return; audioCtx(); sfx('tap'); bukaSetup('tebakgambar'); });
+                $('gc-ulartangga').addEventListener('click', function () { if (carouselDrag) return; audioCtx(); sfx('tap'); bukaSetup('ulartangga'); });
                 $('utRoll').addEventListener('click', lemparUt);
                 $('utAgain').addEventListener('click', mulaiUlarTangga);
                 $('todTruth').addEventListener('click', function () {
