@@ -2597,6 +2597,255 @@
             stroke-width: 2;
             fill: none;
         }
+
+        /* ==========================================================================
+           TEMA POSTER PER GAME (Selaras dengan Grid 2x2 Menu Awal)
+           ABC 5 Dasar: Kuning #FFD000 | Impostor: Pink #F7A8BE
+           Tebak Gambar: Biru Langit #74C4EE | Ular Tangga: Ungu Lavender #C59BFF
+           ========================================================================== */
+        body[data-game="abc5"] {
+            --gm-bg: #FFD000;
+            --gm-ink: #472B00;
+            --gm-accent: #F97316;
+            --gm-soft: rgba(255, 208, 0, 0.18);
+            --gm-glow: rgba(255, 208, 0, 0.34);
+        }
+
+        body[data-game="impostor"] {
+            --gm-bg: #F7A8BE;
+            --gm-ink: #5A102A;
+            --gm-accent: #E11D48;
+            --gm-soft: rgba(247, 168, 190, 0.20);
+            --gm-glow: rgba(247, 168, 190, 0.34);
+        }
+
+        body[data-game="tebakgambar"] {
+            --gm-bg: #74C4EE;
+            --gm-ink: #082B54;
+            --gm-accent: #0284C7;
+            --gm-soft: rgba(116, 196, 238, 0.20);
+            --gm-glow: rgba(116, 196, 238, 0.34);
+        }
+
+        body[data-game="ulartangga"] {
+            --gm-bg: #C59BFF;
+            --gm-ink: #2A0C5C;
+            --gm-accent: #7C3AED;
+            --gm-soft: rgba(197, 155, 255, 0.20);
+            --gm-glow: rgba(197, 155, 255, 0.34);
+        }
+
+        /* Gaya poster bersama untuk semua game aktif */
+        body[data-game]:not([data-game="home"]) .nav-brand-dot {
+            background: var(--gm-bg);
+            color: var(--gm-ink);
+            box-shadow: 0 4px 14px var(--gm-glow);
+        }
+
+        body[data-game]:not([data-game="home"]) h1.page {
+            text-transform: uppercase;
+            letter-spacing: -.3px;
+        }
+
+        body[data-game]:not([data-game="home"]) .card h2,
+        body[data-game]:not([data-game="home"]) .score-box h3 {
+            text-transform: uppercase;
+            letter-spacing: .2px;
+        }
+
+        body[data-game]:not([data-game="home"]) .btn:not(.sec):not(.good):not(.danger) {
+            background: var(--gm-bg);
+            color: var(--gm-ink);
+            box-shadow: 0 8px 20px var(--gm-glow);
+        }
+
+        body[data-game]:not([data-game="home"]) .btn:not(.sec):not(.good):not(.danger):hover {
+            filter: brightness(1.04);
+            box-shadow: 0 12px 26px var(--gm-glow);
+        }
+
+        body[data-game]:not([data-game="home"]) .seg button.on {
+            background: var(--gm-bg);
+            color: var(--gm-ink);
+            box-shadow: 0 4px 12px var(--gm-glow);
+        }
+
+        body[data-game]:not([data-game="home"]) .timer:not(.warn):not(.danger) .num {
+            color: var(--gm-accent);
+        }
+
+        body[data-game]:not([data-game="home"]) .timer:not(.warn):not(.danger) .tbar i {
+            background: linear-gradient(90deg, var(--gm-bg), var(--gm-accent));
+        }
+
+        body[data-game]:not([data-game="home"]) .metric .mv,
+        body[data-game]:not([data-game="home"]) .rank .rs {
+            color: var(--gm-accent);
+        }
+
+        body[data-game]:not([data-game="home"]) .pick .av {
+            background: var(--gm-bg);
+            color: var(--gm-ink);
+            border-color: transparent;
+        }
+
+        /* 1. ABC 5 DASAR — Kartu Soal Kuning Poster (#FFD000) */
+        body[data-game="abc5"] .soal {
+            background: #FFD000;
+            color: #472B00;
+            border: 0;
+            box-shadow: 0 16px 34px rgba(255, 208, 0, 0.28);
+        }
+
+        body[data-game="abc5"] .soal::before {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 70%);
+        }
+
+        body[data-game="abc5"] .soal small {
+            background: #F97316;
+            color: #FFFFFF;
+        }
+
+        body[data-game="abc5"] .soal .kat {
+            text-transform: uppercase;
+            font-weight: 800;
+            color: #472B00;
+        }
+
+        body[data-game="abc5"] .soal .hrf {
+            background: #FFFFFF;
+            color: #472B00;
+            border: 3px solid #472B00;
+            box-shadow: 0 8px 20px rgba(71, 43, 0, 0.16);
+        }
+
+        body[data-game="abc5"] .blok-info {
+            background: rgba(255, 208, 0, 0.16);
+            border-color: rgba(255, 208, 0, 0.42);
+        }
+
+        body[data-game="abc5"] .blok-info svg {
+            stroke: #F97316;
+        }
+
+        /* 2. IMPOSTOR & MR. WHITE — Gaya Pink Poster (#F7A8BE) */
+        body[data-game="impostor"] .ho-card {
+            border-color: rgba(247, 168, 190, 0.35);
+        }
+
+        body[data-game="impostor"] .ho-card:hover {
+            border-color: #F7A8BE;
+        }
+
+        body[data-game="impostor"] .ho-card .ho-av {
+            background: #F7A8BE;
+            color: #5A102A;
+            border-color: transparent;
+        }
+
+        body[data-game="impostor"] .reveal-front {
+            background: linear-gradient(145deg, #F7A8BE 0%, #F472B6 58%, #E11D48 100%);
+            color: #FFFFFF;
+            box-shadow: 0 16px 36px rgba(244, 114, 182, 0.35);
+        }
+
+        body[data-game="impostor"] .dk-roll-box {
+            background: #F7A8BE;
+            border: 0;
+            box-shadow: 0 12px 26px rgba(247, 168, 190, 0.30);
+        }
+
+        body[data-game="impostor"] .dk-die {
+            background: #FFFFFF;
+            color: #5A102A;
+            border: 2.5px solid #5A102A;
+        }
+
+        body[data-game="impostor"] .dk-starter small {
+            color: #6B1A36;
+        }
+
+        body[data-game="impostor"] .dk-starter-nm {
+            color: #5A102A;
+            text-transform: uppercase;
+        }
+
+        body[data-game="impostor"] .badge-dots i.now {
+            background: #F7A8BE;
+        }
+
+        /* 3. TEBAK GAMBAR — Gaya Biru Langit Poster (#74C4EE) */
+        body[data-game="tebakgambar"] .figure {
+            background: #74C4EE;
+            border: 0;
+            padding: 16px;
+            box-shadow: 0 14px 32px rgba(116, 196, 238, 0.30);
+        }
+
+        body[data-game="tebakgambar"] .figure svg,
+        body[data-game="tebakgambar"] .figure img {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 14px;
+            border: 2.5px solid #082B54;
+            box-shadow: 0 8px 18px rgba(8, 43, 84, 0.14);
+        }
+
+        body[data-game="tebakgambar"] .ans-reveal {
+            background: #74C4EE;
+            border: 2.5px solid #082B54;
+        }
+
+        body[data-game="tebakgambar"] .ans-reveal small {
+            color: #0F396B;
+        }
+
+        body[data-game="tebakgambar"] .ans-reveal .ans-txt {
+            color: #082B54;
+            text-transform: uppercase;
+        }
+
+        /* 4. ULAR TANGGA — Gaya Ungu Lavender Poster (#C59BFF) */
+        body[data-game="ulartangga"] .ut-hero {
+            background: #C59BFF;
+            color: #2A0C5C;
+            border: 0;
+            box-shadow: 0 14px 30px rgba(197, 155, 255, 0.32);
+        }
+
+        body[data-game="ulartangga"] .ut-hero small {
+            background: rgba(42, 12, 92, 0.14);
+            color: #2A0C5C;
+        }
+
+        body[data-game="ulartangga"] .ut-hero h1 {
+            text-transform: uppercase;
+            color: #2A0C5C;
+        }
+
+        body[data-game="ulartangga"] .ut-hero p {
+            color: #3A1775;
+            opacity: 1;
+            font-weight: 600;
+        }
+
+        body[data-game="ulartangga"] #utRoll {
+            background: #C59BFF;
+            color: #2A0C5C;
+            box-shadow: 0 8px 20px rgba(197, 155, 255, 0.36);
+        }
+
+        body[data-game="ulartangga"] .ut-die {
+            background: #FFFFFF;
+            color: #2A0C5C;
+            border: 2.5px solid #2A0C5C;
+        }
+
+        body[data-game="ulartangga"] .ut-player.active {
+            border-color: #C59BFF;
+            background: rgba(197, 155, 255, 0.18);
+            box-shadow: 0 6px 18px rgba(197, 155, 255, 0.22);
+        }
     </style>
 </head>
 
@@ -3461,6 +3710,7 @@
                 var t = $('scr-' + id);
                 if (t) t.classList.add('active');
                 layarAktif = id;
+                document.body.setAttribute('data-game', id === 'home' ? 'home' : (S.game || 'home'));
                 if (judul !== undefined && judul !== null) $('navTitle').textContent = judul;
                 if (sub !== undefined && sub !== null) $('navSub').textContent = sub;
                 $('btnBack').style.display = (id === 'home' || id === 'setup') ? 'none' : 'grid';
