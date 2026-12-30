@@ -2846,6 +2846,201 @@
             background: rgba(197, 155, 255, 0.18);
             box-shadow: 0 6px 18px rgba(197, 155, 255, 0.22);
         }
+
+        /* ==========================================================================
+           POP-UP CARD WIZARD 1/1 (SETUP PEMAIN & PILIH RONDE / ROLE)
+           ========================================================================== */
+        #scr-setup {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            padding: 16px;
+            background: rgba(5, 8, 16, 0.70);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            overflow-y: auto;
+            animation: fade .2s ease;
+        }
+
+        #scr-setup.active {
+            display: grid;
+            place-items: center;
+        }
+
+        .pop-card {
+            width: 100%;
+            max-width: 440px;
+            background: var(--bg-elev);
+            border: 1.5px solid var(--line-strong);
+            border-radius: 26px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+            animation: pop .24s cubic-bezier(.22, 1, .36, 1);
+            margin: auto;
+        }
+
+        .pop-head {
+            background: var(--gm-bg, var(--brand));
+            color: var(--gm-ink, #FFFFFF);
+            padding: 18px 18px 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .pop-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.14);
+            color: var(--gm-ink, #FFFFFF);
+            padding: 3px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .pop-head h1.page {
+            font-size: 22px;
+            margin: 0 0 4px;
+            color: var(--gm-ink, #FFFFFF);
+            line-height: 1.15;
+        }
+
+        .pop-head p.lead {
+            margin: 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--gm-ink, #FFFFFF);
+            opacity: .84;
+            line-height: 1.4;
+        }
+
+        .pop-close {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            border: 0;
+            background: rgba(0, 0, 0, 0.14);
+            color: var(--gm-ink, #FFFFFF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform var(--t), background var(--t);
+        }
+
+        .pop-close:hover {
+            background: rgba(0, 0, 0, 0.24);
+            transform: scale(1.05);
+        }
+
+        .pop-close svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.4;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .pop-body {
+            padding: 18px;
+            max-height: calc(100dvh - 180px);
+            overflow-y: auto;
+        }
+
+        .pop-step {
+            animation: pop .22s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .pop-body .card {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .pop-body .card+.card {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            border-radius: 0;
+        }
+
+        /* Pilihan ronde 2x2 bergaya kartu poster */
+        .ronde-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            background: transparent;
+            border: 0;
+            padding: 0;
+        }
+
+        .ronde-grid button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 20px 12px;
+            border-radius: 18px;
+            border: 1.5px solid var(--line-strong);
+            background: var(--bg-soft);
+            color: var(--ink);
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .ronde-grid button strong {
+            font-family: 'Outfit', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .ronde-grid button span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            opacity: .75;
+        }
+
+        .ronde-grid button.on {
+            background: var(--gm-bg, var(--brand));
+            color: var(--gm-ink, #FFFFFF);
+            border-color: transparent;
+            box-shadow: 0 10px 24px var(--gm-glow, var(--brand-glow));
+            transform: translateY(-2px);
+        }
+
+        .pop-foot {
+            padding: 14px 18px 18px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            gap: 9px;
+            background: var(--bg-elev);
+        }
+
+        .pop-foot .btn {
+            flex: 1;
+        }
+
+        .pop-foot .btn.back-step {
+            flex: 0 0 auto;
+            width: auto;
+            padding: 14px 16px;
+        }
     </style>
 </head>
 
@@ -3037,101 +3232,137 @@
                 </div>
             </section>
 
-            <!-- ============================ SETUP ============================ -->
-            <section class="screen" id="scr-setup">
-                <h1 class="page" id="setupTitle">Siapa saja yang main?</h1>
-                <p class="lead" id="setupLead">Tulis nama satu per satu, lalu tekan Tambah.</p>
-
-                <div class="card" id="cardGrup" style="display:none">
-                    <h2>Grup tersimpan</h2>
-                    <div class="chips" id="grupWrap"></div>
-                    <p style="margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.5">
-                        Ketuk nama grup untuk memasukkan pemainnya sekaligus. Ketuk &times; untuk menghapus grup.
-                    </p>
-                </div>
-
-                <div class="card" id="cardGrupBlok" style="display:none">
-                    <div class="blok-info">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 9v4M12 17h.01" />
-                            <path d="M10.3 3.9L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-                        </svg>
-                        <p id="txtGrupBlok">Perangkat atau browser ini memblokir penyimpanan lokal, jadi grup tidak bisa
-                            disimpan. Permainan tetap bisa dimainkan seperti biasa.</p>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <label class="fl" for="inpNama">Nama pemain</label>
-                    <div class="row">
-                        <input class="inp" id="inpNama" type="text" placeholder="Contoh: Budi" maxlength="16"
-                            autocomplete="off" enterkeyhint="done">
-                        <button class="btn" id="btnTambah" style="width:auto;padding:13px 18px"
-                            aria-label="Tambah pemain">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 5v14M5 12h14" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div id="chipsWrap" style="margin-top:14px"></div>
-                    <p id="setupHint" style="margin:12px 0 0;font-size:12.5px;color:var(--muted);font-weight:500"></p>
-
-                    <div class="divider" id="divSimpanGrup"></div>
-                    <label class="fl" for="inpNamaGrup">Simpan daftar ini jadi grup</label>
-                    <div class="row">
-                        <input class="inp" id="inpNamaGrup" type="text" placeholder="Contoh: Geng Nongkrong"
-                            maxlength="24" autocomplete="off" enterkeyhint="done">
-                        <button class="btn sec" id="btnSimpanGrup" style="width:auto;padding:13px 18px"
-                            aria-label="Simpan sebagai grup" disabled>
-                            <svg viewBox="0 0 24 24">
-                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-                                <path d="M17 21v-8H7v8M7 3v5h8" />
-                            </svg>
-                        </button>
-                    </div>
-                    <div id="konfirmWrap"></div>
-                </div>
-
-                <div class="card" id="cardRonde">
-                    <h2>Jumlah ronde</h2>
-                    <div class="seg" id="segRonde">
-                        <button data-v="5">5 ronde</button>
-                        <button data-v="10" class="on">10 ronde</button>
-                        <button data-v="15">15 ronde</button>
-                        <button data-v="20">20 ronde</button>
-                    </div>
-                </div>
-
-                <div class="card" id="cardImpostor" style="display:none">
-                    <h2>Jumlah impostor</h2>
-                    <div class="seg" id="segImpostor"></div>
-                    <p id="impOpsiHint"
-                        style="margin:10px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5"></p>
-
-                    <div class="divider"></div>
-                    <h2>Role Mr. White</h2>
-                    <div class="seg" id="segMrWhite">
-                        <button type="button" data-v="0" class="on">Tanpa Mr. White</button>
-                        <button type="button" data-v="1">Pakai Mr. White</button>
-                    </div>
-                    <p id="mwOpsiHint"
-                        style="margin:10px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5"></p>
-
-                    <div id="wrapMrWhiteHint" style="display:none;margin-top:14px">
-                        <label class="fl">Hint untuk Mr. White</label>
-                        <div class="seg" id="segMrWhiteHint">
-                            <button type="button" data-v="1" class="on">Dapat Hint</button>
-                            <button type="button" data-v="0">Tanpa Hint</button>
+            <!-- ============================ SETUP (POP-UP CARD 1/1) ============================ -->
+            <section class="screen" id="scr-setup" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+                <div class="pop-card" id="setupPopCard">
+                    <div class="pop-head">
+                        <div style="min-width:0;flex:1">
+                            <span class="pop-badge" id="setupBadge">Langkah 1 / 2</span>
+                            <h1 class="page" id="setupTitle">Siapa saja yang main?</h1>
+                            <p class="lead" id="setupLead">Ketuk nama jika ada yang absen, atau tambah pemain baru.</p>
                         </div>
-                        <p id="mwHintDesc"
-                            style="margin:8px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.45"></p>
+                        <button class="pop-close" id="btnSetupClose" type="button" aria-label="Tutup">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 6L6 18M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
-                </div>
 
-                <div class="stack">
-                    <button class="btn" id="btnMulai"><svg viewBox="0 0 24 24">
-                            <path d="M6 4l14 8-14 8z" />
-                        </svg>Mulai Main</button>
+                    <div class="pop-body">
+                        <!-- KARTU 1: PILIH PEMAIN -->
+                        <div class="pop-step" id="setupStep1">
+                            <div class="card" id="cardGrup" style="display:none;margin-bottom:14px">
+                                <h2>Grup tersimpan</h2>
+                                <div class="chips" id="grupWrap"></div>
+                                <p
+                                    style="margin:8px 0 0;font-size:11.5px;color:var(--muted);font-weight:500;line-height:1.45">
+                                    Ketuk grup untuk muat pemain sekaligus, atau &times; untuk hapus.
+                                </p>
+                            </div>
+
+                            <div class="card" id="cardGrupBlok" style="display:none;margin-bottom:14px">
+                                <div class="blok-info">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 9v4M12 17h.01" />
+                                        <path
+                                            d="M10.3 3.9L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                                    </svg>
+                                    <p id="txtGrupBlok">Penyimpanan lokal diblokir, grup tidak bisa disimpan.</p>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <label class="fl" for="inpNama">Tambah pemain baru</label>
+                                <div class="row">
+                                    <input class="inp" id="inpNama" type="text" placeholder="Contoh: Budi"
+                                        maxlength="16" autocomplete="off" enterkeyhint="done">
+                                    <button class="btn" id="btnTambah" style="width:auto;padding:13px 16px"
+                                        aria-label="Tambah pemain">
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M12 5v14M5 12h14" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="chipsWrap" style="margin-top:12px"></div>
+                                <p id="setupHint"
+                                    style="margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:500"></p>
+
+                                <div class="divider" id="divSimpanGrup"></div>
+                                <label class="fl" for="inpNamaGrup">Simpan daftar ini jadi grup</label>
+                                <div class="row">
+                                    <input class="inp" id="inpNamaGrup" type="text"
+                                        placeholder="Contoh: Geng Nongkrong" maxlength="24" autocomplete="off"
+                                        enterkeyhint="done">
+                                    <button class="btn sec" id="btnSimpanGrup" style="width:auto;padding:13px 16px"
+                                        aria-label="Simpan sebagai grup" disabled>
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                            <path d="M17 21v-8H7v8M7 3v5h8" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="konfirmWrap"></div>
+                            </div>
+                        </div>
+
+                        <!-- KARTU 2: PILIH RONDE / ATUR ROLE -->
+                        <div class="pop-step" id="setupStep2" style="display:none">
+                            <div class="card" id="cardRonde">
+                                <h2>Pilih jumlah ronde</h2>
+                                <div class="seg ronde-grid" id="segRonde">
+                                    <button type="button" data-v="5"><strong>5</strong><span>Ronde</span></button>
+                                    <button type="button" data-v="10" class="on"><strong>10</strong><span>Ronde</span></button>
+                                    <button type="button" data-v="15"><strong>15</strong><span>Ronde</span></button>
+                                    <button type="button" data-v="20"><strong>20</strong><span>Ronde</span></button>
+                                </div>
+                            </div>
+
+                            <div class="card" id="cardImpostor" style="display:none">
+                                <h2>Jumlah impostor</h2>
+                                <div class="seg" id="segImpostor"></div>
+                                <p id="impOpsiHint"
+                                    style="margin:10px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5">
+                                </p>
+
+                                <div class="divider"></div>
+                                <h2>Role Mr. White</h2>
+                                <div class="seg" id="segMrWhite">
+                                    <button type="button" data-v="0" class="on">Tanpa Mr. White</button>
+                                    <button type="button" data-v="1">Pakai Mr. White</button>
+                                </div>
+                                <p id="mwOpsiHint"
+                                    style="margin:10px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5">
+                                </p>
+
+                                <div id="wrapMrWhiteHint" style="display:none;margin-top:14px">
+                                    <label class="fl">Hint untuk Mr. White</label>
+                                    <div class="seg" id="segMrWhiteHint">
+                                        <button type="button" data-v="1" class="on">Dapat Hint</button>
+                                        <button type="button" data-v="0">Tanpa Hint</button>
+                                    </div>
+                                    <p id="mwHintDesc"
+                                        style="margin:8px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.45">
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pop-foot">
+                        <button class="btn sec back-step" id="btnSetupPrev" type="button" style="display:none">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>Pemain
+                        </button>
+                        <button class="btn" id="btnSetupNext" type="button" style="display:none">
+                            Lanjut<svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>
+                        </button>
+                        <button class="btn" id="btnMulai" type="button"><svg viewBox="0 0 24 24">
+                                <path d="M6 4l14 8-14 8z" />
+                            </svg>Mulai Main</button>
+                    </div>
                 </div>
             </section>
 
@@ -3706,15 +3937,24 @@
 
             function tampil(id, judul, sub) {
                 var semua = document.querySelectorAll('.screen');
-                for (var i = 0; i < semua.length; i++) semua[i].classList.remove('active');
+                for (var i = 0; i < semua.length; i++) {
+                    if (id === 'setup' && semua[i].id === 'scr-home') {
+                        semua[i].classList.add('active');
+                    } else {
+                        semua[i].classList.remove('active');
+                    }
+                }
                 var t = $('scr-' + id);
                 if (t) t.classList.add('active');
                 layarAktif = id;
+                document.body.classList.toggle('lock', id === 'setup');
                 document.body.setAttribute('data-game', id === 'home' ? 'home' : (S.game || 'home'));
-                if (judul !== undefined && judul !== null) $('navTitle').textContent = judul;
-                if (sub !== undefined && sub !== null) $('navSub').textContent = sub;
-                $('btnBack').style.display = (id === 'home' || id === 'setup') ? 'none' : 'grid';
-                window.scrollTo(0, 0);
+                if (id !== 'setup') {
+                    if (judul !== undefined && judul !== null) $('navTitle').textContent = judul;
+                    if (sub !== undefined && sub !== null) $('navSub').textContent = sub;
+                    $('btnBack').style.display = (id === 'home') ? 'none' : 'grid';
+                    window.scrollTo(0, 0);
+                }
             }
 
             function keMenuUtama() {
@@ -4101,7 +4341,55 @@
             // ==========================================================================
             var PEMAIN_DEFAULT = ['Hatami', 'Iqbal', 'Tun', 'Lintang', 'Tatya', 'Anshila', 'Rangga'];
             var setupKontek = '';
+            var setupStep = 1;
             var editPemainIdx = -1;
+
+            function punyaStep2() {
+                return setupKontek === 'abc5' || setupKontek === 'impostor';
+            }
+
+            function aturStepSetup(step) {
+                var ada2 = punyaStep2();
+                setupStep = (step === 2 && ada2) ? 2 : 1;
+
+                $('setupStep1').style.display = (setupStep === 1) ? 'block' : 'none';
+                $('setupStep2').style.display = (setupStep === 2) ? 'block' : 'none';
+
+                $('btnSetupPrev').style.display = (setupStep === 2) ? 'inline-flex' : 'none';
+                $('btnSetupNext').style.display = (setupStep === 1 && ada2) ? 'flex' : 'none';
+                $('btnMulai').style.display = (setupStep === 2 || !ada2) ? 'flex' : 'none';
+
+                if (setupStep === 1) {
+                    $('setupBadge').textContent = ada2 ? 'Langkah 1 / 2 · Pilih Pemain' : 'Siap Main · Pilih Pemain';
+                    if (setupKontek === 'abc5') {
+                        $('setupTitle').textContent = 'Siapa saja yang main?';
+                        $('setupLead').textContent = 'ABC 5 Dasar (2–8 org). Ketuk nama jika ada yang absen.';
+                    } else if (setupKontek === 'impostor') {
+                        $('setupTitle').textContent = 'Kumpulkan pemainnya';
+                        $('setupLead').textContent = 'Impostor (4–12 org). Ketuk nama jika ada yang absen.';
+                    } else if (setupKontek === 'ulartangga') {
+                        $('setupTitle').textContent = 'Siapa ikut Ular Tangga?';
+                        $('setupLead').textContent = '2–8 pemain. Ketuk nama jika ada yang absen, lalu mulai!';
+                    } else {
+                        $('setupTitle').textContent = 'Siapa ikut Tebak Gambar?';
+                        $('setupLead').textContent = '1–8 pemain. Ketuk nama jika ada yang absen, lalu mulai!';
+                    }
+                } else {
+                    $('setupBadge').textContent = 'Langkah 2 / 2 · Atur Permainan';
+                    if (setupKontek === 'abc5') {
+                        $('setupTitle').textContent = 'Main berapa ronde?';
+                        $('setupLead').textContent = 'Pilih jumlah ronde ABC 5 Dasar yang diinginkan.';
+                    } else {
+                        $('setupTitle').textContent = 'Atur Role Penyusup';
+                        $('setupLead').textContent = 'Tentukan jumlah Impostor, Mr. White, dan opsi Hint.';
+                    }
+                    sinkronSegRonde();
+                    sinkronSegImpostor();
+                }
+
+                var body = document.querySelector('#setupPopCard .pop-body');
+                if (body) body.scrollTop = 0;
+            }
 
             function sinkronPemainAktif() {
                 S.pemain = S.daftarSetup
@@ -4119,36 +4407,13 @@
 
             function bukaSetup(game) {
                 S.game = game;
-                if (game === 'abc5') {
-                    setupKontek = 'abc5';
-                    $('setupTitle').textContent = 'Siapa saja yang main?';
-                    $('setupLead').textContent = 'Ketuk nama pemain jika ada yang tidak ikut main, atau klik pensil untuk edit nama.';
-                    $('cardRonde').style.display = 'block';
-                    $('cardImpostor').style.display = 'none';
-                } else if (game === 'ulartangga') {
-                    setupKontek = 'ulartangga';
-                    $('setupTitle').textContent = 'Siap menaklukkan papan?';
-                    $('setupLead').textContent = '2–8 pemain. Ketuk nama jika ada yang absen, atau edit/tambah pemain.';
-                    $('cardRonde').style.display = 'none';
-                    $('cardImpostor').style.display = 'none';
-                } else if (game === 'impostor') {
-                    setupKontek = 'impostor';
-                    $('setupTitle').textContent = 'Kumpulkan pemainnya';
-                    $('setupLead').textContent = 'Impostor butuh 4 sampai 12 orang. Ketuk nama jika ada yang tidak ikut main.';
-                    $('cardRonde').style.display = 'none';
-                    $('cardImpostor').style.display = 'block';
-                } else {
-                    setupKontek = 'tebakgambar';
-                    $('setupTitle').textContent = 'Siapa yang ikut menebak?';
-                    $('setupLead').textContent = 'Ketuk nama jika ada yang absen, atau tambah pemain baru di bawah.';
-                    $('cardRonde').style.display = 'none';
-                    $('cardImpostor').style.display = 'none';
-                }
+                setupKontek = game;
+                $('cardRonde').style.display = (game === 'abc5') ? 'block' : 'none';
+                $('cardImpostor').style.display = (game === 'impostor') ? 'block' : 'none';
 
                 if (!S.daftarSetup || S.daftarSetup.length === 0) {
                     muatPemainDefault();
                 } else {
-                    // Pastikan batas maksimal pemain aktif sesuai game yang dipilih
                     var maks = (setupKontek === 'impostor') ? 12 : 8;
                     var hitungAktif = 0;
                     S.daftarSetup.forEach(function (p) {
@@ -4169,6 +4434,7 @@
                 tutupKonfirmasi();
                 $('inpNama').value = '';
                 $('inpNamaGrup').value = '';
+                aturStepSetup(1);
                 tampil('setup', 'Persiapan', 'Atur pemain dan ronde', true);
             }
 
@@ -4355,14 +4621,17 @@
                 var min = (setupKontek === 'impostor') ? 4 : (setupKontek === 'abc5' || setupKontek === 'ulartangga' ? 2 : 1);
                 var sisa = min - S.pemain.length;
                 var mulai = $('btnMulai');
+                var nextBtn = $('btnSetupNext');
                 var hint = $('setupHint');
 
                 if (sisa > 0) {
                     mulai.disabled = true;
+                    if (nextBtn) nextBtn.disabled = true;
                     hint.textContent = 'Butuh minimal ' + min + ' pemain aktif. Aktifkan atau tambah ' + sisa + ' orang lagi.';
                     hint.style.color = 'var(--warn)';
                 } else {
                     mulai.disabled = false;
+                    if (nextBtn) nextBtn.disabled = false;
                     hint.textContent = 'Ketuk nama untuk menandai absen · Urutan main: ' + S.pemain.map(function (p) { return p.nama; }).join(' → ');
                     hint.style.color = 'var(--muted)';
                 }
@@ -5655,7 +5924,21 @@
                 });
                 $('todDone').addEventListener('click', function () { sfx('tap'); tutupToD(); });
 
-                // --- setup
+                // --- setup pop-up wizard
+                $('btnSetupClose').addEventListener('click', function () { sfx('tap'); keMenuUtama(); });
+                $('scr-setup').addEventListener('click', function (ev) {
+                    if (ev.target === $('scr-setup')) { sfx('tap'); keMenuUtama(); }
+                });
+                $('btnSetupNext').addEventListener('click', function () {
+                    var min = (setupKontek === 'impostor') ? 4 : (setupKontek === 'abc5' || setupKontek === 'ulartangga' ? 2 : 1);
+                    if (S.pemain.length < min) { toast('Butuh minimal ' + min + ' pemain.'); return; }
+                    sfx('pindah');
+                    aturStepSetup(2);
+                });
+                $('btnSetupPrev').addEventListener('click', function () {
+                    sfx('tap');
+                    aturStepSetup(1);
+                });
                 $('btnTambah').addEventListener('click', tambahPemain);
                 $('inpNama').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); tambahPemain(); } });
                 $('inpNama').addEventListener('input', tutupKonfirmasi);
