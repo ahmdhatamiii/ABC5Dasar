@@ -1682,6 +1682,103 @@
             background: var(--accent);
         }
 
+        .ho-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .ho-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 16px 12px;
+            border-radius: var(--r);
+            background: var(--surface);
+            border: 1.5px solid var(--line-strong);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            text-align: center;
+            transition: all var(--t);
+        }
+
+        .ho-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .ho-card:active {
+            transform: scale(.97);
+        }
+
+        .ho-card .ho-av {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1.5px solid rgba(244, 63, 94, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            overflow: hidden;
+        }
+
+        .ho-card .ho-av img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ho-card .ho-pn {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--ink);
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ho-card .ho-st {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            color: var(--muted);
+            background: var(--bg-soft);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .ho-card.done {
+            background: var(--good-soft);
+            border-color: var(--good);
+            opacity: .72;
+            cursor: default;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .ho-card.done .ho-av {
+            background: var(--good);
+            border-color: transparent;
+            color: #FFFFFF;
+        }
+
+        .ho-card.done .ho-st {
+            background: var(--good);
+            color: #FFFFFF;
+        }
+
         /* Daftar pilih (voting & urutan) */
         .pick {
             display: flex;
@@ -2777,37 +2874,53 @@
 
             <!-- ============================ IMPOSTOR: SERAH TERIMA ============================ -->
             <section class="screen" id="scr-handoff">
-                <div class="handoff">
-                    <div class="who">Oper HP ke</div>
-                    <div class="nm" id="hoNama">-</div>
-                    <div class="reveal" id="revealBox" role="button" tabindex="0" aria-pressed="false"
-                        aria-label="Ketuk untuk membalik kartu dan melihat kata rahasia">
-                        <div class="reveal-inner">
-                            <div class="reveal-face reveal-front">
-                                <div class="reveal-emblem" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <rect x="4" y="3" width="16" height="18" rx="3" />
-                                        <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
-                                        <circle cx="12" cy="16.5" r=".7" fill="currentColor" />
-                                    </svg>
+                <!-- Tahap 1: Semua pemain tampil, pilih namamu sendiri -->
+                <div id="hoPickView">
+                    <h1 class="page">Pilih Namamu</h1>
+                    <p class="lead" id="hoPickLead">Ketuk namamu sendiri untuk membuka kartu rahasia. Jangan intip
+                        kartu pemain lain!</p>
+                    <div class="ho-grid" id="hoPickGrid"></div>
+                    <div class="stack">
+                        <button class="btn good" id="btnMulaiDiskusi" disabled><svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg><span id="txtMulaiDiskusi">Menunggu semua pemain lihat kartu...</span></button>
+                    </div>
+                </div>
+
+                <!-- Tahap 2: Kartu pembalik 3D untuk pemain terpilih -->
+                <div id="hoCardView" style="display:none">
+                    <div class="handoff">
+                        <div class="who">Kartu Rahasia Milik</div>
+                        <div class="nm" id="hoNama">-</div>
+                        <div class="reveal" id="revealBox" role="button" tabindex="0" aria-pressed="false"
+                            aria-label="Ketuk untuk membalik kartu dan melihat kata rahasia">
+                            <div class="reveal-inner">
+                                <div class="reveal-face reveal-front">
+                                    <div class="reveal-emblem" aria-hidden="true">
+                                        <svg viewBox="0 0 24 24">
+                                            <rect x="4" y="3" width="16" height="18" rx="3" />
+                                            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5" />
+                                            <circle cx="12" cy="16.5" r=".7" fill="currentColor" />
+                                        </svg>
+                                    </div>
+                                    <div class="front-title">Kartu Rahasia</div>
+                                    <div class="hint">Ketuk kartu untuk membalik</div>
                                 </div>
-                                <div class="front-title">Kartu Rahasia</div>
-                                <div class="hint">Ketuk kartu untuk membalik</div>
-                            </div>
-                            <div class="reveal-face reveal-back" id="hoBackFace">
-                                <small id="hoBackLbl">Kata Rahasiamu</small>
-                                <div class="kata" id="hoKata">RAHASIA</div>
-                                <div class="mw-hint" id="hoMwHint" style="display:none"></div>
-                                <div class="hint" id="hoHint">Ketuk lagi untuk menutup kartu</div>
+                                <div class="reveal-face reveal-back" id="hoBackFace">
+                                    <small id="hoBackLbl">Kata Rahasiamu</small>
+                                    <div class="kata" id="hoKata">RAHASIA</div>
+                                    <div class="mw-hint" id="hoMwHint" style="display:none"></div>
+                                    <div class="hint" id="hoHint">Ketuk lagi untuk menutup kartu</div>
+                                </div>
                             </div>
                         </div>
+                        <div class="badge-dots" id="hoDots"></div>
                     </div>
-                    <div class="badge-dots" id="hoDots"></div>
+                    <div class="stack">
+                        <button class="btn sec" id="btnHoLanjut" disabled>Sudah lihat, kembali ke daftar</button>
+                    </div>
+                    <p class="lead" style="text-align:center;margin-top:12px">Jangan sampai kelihatan pemain lain.</p>
                 </div>
-                <div class="stack">
-                    <button class="btn sec" id="btnHoLanjut" disabled>Sudah lihat, oper ke berikutnya</button>
-                </div>
-                <p class="lead" style="text-align:center;margin-top:12px">Jangan sampai kelihatan pemain lain.</p>
             </section>
 
             <!-- ============================ IMPOSTOR: DISKUSI ============================ -->
@@ -4315,13 +4428,75 @@
 
             function layarHandoff() {
                 var im = S.imp;
+                im.aktifIdx = -1;
+                $('hoPickView').style.display = 'block';
+                $('hoCardView').style.display = 'none';
 
-                // Lewati pemain yang sudah gugur (jaga-jaga, biasanya tidak terjadi di awal)
-                while (im.giliran < S.pemain.length && !im.hidup[im.giliran]) im.giliran++;
-                if (im.giliran >= S.pemain.length) { layarDiskusi(); return; }
+                var grid = $('hoPickGrid');
+                grid.innerHTML = '';
+                var totalHidup = 0;
+                var totalSudah = 0;
 
-                var pl = S.pemain[im.giliran];
-                var adalahMw = !!(im.mrWhiteSet && im.mrWhiteSet[im.giliran]);
+                S.pemain.forEach(function (pl, i) {
+                    if (!im.hidup[i]) return;
+                    totalHidup++;
+                    var sudah = !!im.sudahLihat[i];
+                    if (sudah) totalSudah++;
+
+                    var btn = el('button', 'ho-card' + (sudah ? ' done' : ''));
+                    btn.type = 'button';
+                    btn.disabled = sudah;
+
+                    var av = el('span', 'ho-av');
+                    if (sudah) {
+                        av.innerHTML = '<svg viewBox="0 0 24 24" style="width:22px;height:22px;stroke:currentColor;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round"><path d="M20 6L9 17l-5-5"/></svg>';
+                    } else if (pl.foto) {
+                        var img = el('img'); img.src = pl.foto; img.alt = pl.nama;
+                        av.appendChild(img);
+                    } else {
+                        av.textContent = inisial(pl.nama);
+                    }
+
+                    var nm = el('span', 'ho-pn');
+                    nm.textContent = pl.nama;
+
+                    var st = el('span', 'ho-st');
+                    st.textContent = sudah ? 'Sudah lihat' : 'Ketuk kartu';
+
+                    btn.appendChild(av);
+                    btn.appendChild(nm);
+                    btn.appendChild(st);
+
+                    if (!sudah) {
+                        btn.addEventListener('click', (function (idx) {
+                            return function () { bukaKartuPemain(idx); };
+                        })(i));
+                    }
+                    grid.appendChild(btn);
+                });
+
+                var sisa = totalHidup - totalSudah;
+                var btnDiskusi = $('btnMulaiDiskusi');
+                if (sisa <= 0) {
+                    btnDiskusi.disabled = false;
+                    $('txtMulaiDiskusi').textContent = 'Semua Sudah Lihat · Mulai Diskusi';
+                    $('hoPickLead').textContent = 'Semua pemain sudah melihat kartunya! Letakkan HP di tengah lalu mulai diskusi.';
+                } else {
+                    btnDiskusi.disabled = true;
+                    $('txtMulaiDiskusi').textContent = 'Menunggu ' + sisa + ' pemain lagi...';
+                    $('hoPickLead').textContent = 'Ketuk namamu sendiri untuk membuka kartu rahasia. Jangan intip kartu teman!';
+                }
+
+                tampil('handoff', 'Impostor', totalSudah + ' / ' + totalHidup + ' pemain sudah lihat kartu', true);
+            }
+
+            function bukaKartuPemain(idx) {
+                var im = S.imp;
+                if (!im || !im.hidup[idx] || im.sudahLihat[idx]) return;
+
+                im.aktifIdx = idx;
+                var pl = S.pemain[idx];
+                var adalahMw = !!(im.mrWhiteSet && im.mrWhiteSet[idx]);
                 $('hoNama').textContent = pl.nama;
 
                 im.terbuka = false;
@@ -4342,29 +4517,32 @@
                 } else {
                     backFace.classList.remove('mrwhite');
                     $('hoBackLbl').textContent = 'Kata Rahasiamu';
-                    $('hoKata').textContent = im.impostorSet[im.giliran] ? im.kataB : im.kataA;
+                    $('hoKata').textContent = im.impostorSet[idx] ? im.kataB : im.kataA;
                     mwHintEl.style.display = 'none';
                     mwHintEl.textContent = '';
                 }
                 $('btnHoLanjut').disabled = true;
 
-                // Titik indikator urutan
+                // Titik indikator progres
                 var dots = $('hoDots'); dots.innerHTML = '';
                 S.pemain.forEach(function (p, i) {
+                    if (!im.hidup[i]) return;
                     var d = el('i');
                     if (im.sudahLihat[i]) d.className = 'done';
-                    if (i === im.giliran) d.className = 'now';
+                    if (i === idx) d.className = 'now';
                     dots.appendChild(d);
                 });
 
-                sfx('pindah');
-                vib([40, 60, 40]);
-                tampil('handoff', 'Impostor', 'Lihat kata rahasia bergiliran', true);
+                $('hoPickView').style.display = 'none';
+                $('hoCardView').style.display = 'block';
+                sfx('tap');
+                vib(35);
+                window.scrollTo(0, 0);
             }
 
             function balikKartu() {
                 var im = S.imp;
-                if (!im) return;
+                if (!im || im.aktifIdx < 0) return;
                 var rb = $('revealBox');
                 var akanBuka = !rb.classList.contains('show');
                 rb.classList.toggle('show', akanBuka);
@@ -4383,27 +4561,26 @@
 
             function operImpostor() {
                 var im = S.imp;
-                if (!im) return;
+                if (!im || im.aktifIdx < 0) return;
                 var rb = $('revealBox');
-                var lanjut = function () {
-                    im.sudahLihat[im.giliran] = true;
-                    im.giliran++;
-                    while (im.giliran < S.pemain.length && !im.hidup[im.giliran]) im.giliran++;
-                    if (im.giliran < S.pemain.length) { layarHandoff(); return; }
-                    // semua sudah lihat -> mulai putaran diskusi
-                    layarDiskusi();
+                var selesaiLihat = function () {
+                    im.sudahLihat[im.aktifIdx] = true;
+                    im.aktifIdx = -1;
+                    sfx('pindah');
+                    vib([35, 50]);
+                    layarHandoff();
                 };
 
-                // Jika kartu masih terbuka saat menekan Oper, tutup dulu agar kata tidak mengintip
+                // Jika kartu masih terbuka saat menekan selesai, tutup dulu agar kata tidak mengintip
                 if (rb.classList.contains('show')) {
                     rb.classList.remove('show');
                     rb.setAttribute('aria-pressed', 'false');
                     im.terbuka = false;
                     $('btnHoLanjut').disabled = true;
-                    setTimeout(lanjut, 320);
+                    setTimeout(selesaiLihat, 320);
                     return;
                 }
-                lanjut();
+                selesaiLihat();
             }
 
             /** Mengacak siapa yang bicara lebih dulu. Di putaran 1, Mr. White tidak jadi pembicara pertama. */
@@ -5152,6 +5329,7 @@
                     }
                 });
 
+                $('btnMulaiDiskusi').addEventListener('click', function () { sfx('pindah'); layarDiskusi(); });
                 $('btnHoLanjut').addEventListener('click', function () { sfx('tap'); operImpostor(); });
                 $('btnKeVote').addEventListener('click', function () { sfx('pindah'); layarVote(); });
                 $('btnAcakUlang').addEventListener('click', function () {
