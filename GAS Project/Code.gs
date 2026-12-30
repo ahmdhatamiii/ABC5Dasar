@@ -317,8 +317,8 @@ var ATURAN_MAIN = {
     'Role opsional Mr. White: tidak mendapat kata (bisa diatur pakai hint tema umum atau tanpa hint sama sekali) dan harus berpura-pura tahu.',
     'HP dioper bergiliran untuk melihat kata. Ketuk kartu untuk membalik dan membuka katamu, lalu ketuk lagi untuk menutup.',
     'Setiap putaran, aplikasi mengacak siapa yang bicara lebih dulu. Sebutkan ciri katamu tanpa menyebut katanya.',
-    'Diskusi 3 menit, lalu semua menunjuk satu orang yang paling dicurigai.',
-    'Yang paling banyak dipilih gugur, dan identitasnya langsung dibuka.',
+    'Diskusi 3 menit, lalu HP diputar ke setiap pemain yang masih main untuk melakukan voting secara rahasia.',
+    'Pemain dengan suara terbanyak tereliminasi (jika seri, tidak ada yang gugur). Role pemain yang tereliminasi tetap dirahasiakan hingga permainan selesai!',
     'Warga menang kalau semua impostor gugur. Impostor menang kalau jumlah mereka tinggal sama atau lebih banyak dari warga.',
     'Poin akhir: warga yang menang masing-masing dapat 20, impostor yang menang masing-masing dapat 30.'
   ],
