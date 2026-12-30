@@ -657,12 +657,27 @@
             stroke-linejoin: round;
         }
 
+        .gc-dock {
+            position: fixed;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 500px;
+            z-index: 30;
+            padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(16px);
+            -webkit-backdrop-filter: saturate(180%) blur(16px);
+            border-top: 1px solid var(--line);
+        }
+
         .gc-nav {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 14px;
-            margin-top: 2px;
+            margin-top: 0;
         }
 
         .gc-nav-btn {
@@ -2881,20 +2896,22 @@
                     </button>
                 </div>
 
-                <div class="gc-nav">
-                    <button class="gc-nav-btn" id="gcPrev" type="button" aria-label="Game sebelumnya">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M15 18l-6-6 6-6" />
-                        </svg>
-                    </button>
-                    <div class="gc-dots" id="gcDots" aria-label="Pilih kartu game"></div>
-                    <button class="gc-nav-btn" id="gcNext" type="button" aria-label="Game berikutnya">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M9 18l6-6-6-6" />
-                        </svg>
-                    </button>
+                <div class="gc-dock">
+                    <div class="gc-nav">
+                        <button class="gc-nav-btn" id="gcPrev" type="button" aria-label="Game sebelumnya">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="gc-dots" id="gcDots" aria-label="Pilih kartu game"></div>
+                        <button class="gc-nav-btn" id="gcNext" type="button" aria-label="Game berikutnya">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="gc-swipe-hint">Geser kanan / kiri untuk memilih permainan</p>
                 </div>
-                <p class="gc-swipe-hint">Geser kanan / kiri untuk memilih permainan</p>
             </section>
 
             <!-- ============================ SETUP ============================ -->
