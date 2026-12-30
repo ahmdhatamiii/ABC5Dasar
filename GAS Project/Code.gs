@@ -314,7 +314,7 @@ var ATURAN_MAIN = {
   ],
   impostor: [
     'Satu atau beberapa pemain diacak jadi impostor. Mereka mendapat kata yang sedikit berbeda dari yang lain.',
-    'HP dioper bergiliran untuk melihat kata. Tekan dan tahan untuk membuka, lepas untuk menutup.',
+    'HP dioper bergiliran untuk melihat kata. Ketuk kartu untuk membalik dan membuka katamu, lalu ketuk lagi untuk menutup.',
     'Setiap putaran, aplikasi mengacak siapa yang bicara lebih dulu. Sebutkan ciri katamu tanpa menyebut katanya.',
     'Diskusi 3 menit, lalu semua menunjuk satu orang yang paling dicurigai.',
     'Yang paling banyak dipilih gugur, dan identitasnya langsung dibuka.',
