@@ -157,6 +157,24 @@
             opacity: 0.22;
         }
 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: url('__BG_PIXEL_DATAURI__');
+            background-size: cover;
+            background-position: center bottom;
+            background-repeat: no-repeat;
+            opacity: 0.16;
+            transition: opacity .3s ease;
+        }
+
+        [data-theme="light"] body::before {
+            opacity: 0.22;
+        }
+
         body.lock {
             overflow: hidden;
         }
@@ -3443,6 +3461,14 @@
                 </div>
 
                 <div id="abcMainWrap" style="display:none">
+                    <div class="btn-row" style="margin-top:0;margin-bottom:14px">
+                        <button class="btn sm sec" id="btnGantiHuruf" type="button"><svg viewBox="0 0 24 24">
+                                <path d="M4 5v5h5" />
+                                <path d="M20 19v-5h-5" />
+                                <path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4" />
+                            </svg>Ganti Huruf</button>
+                    </div>
+
                     <div class="blok-info" style="margin-bottom:14px">
                         <svg viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="9" />
@@ -4799,9 +4825,16 @@
                 a.checked = {};
 
                 // Animasi 5 detik: huruf berputar acak lalu berhenti di huruf terpilih
+                hentikanSemuaTimer();
+                $('abcNum').textContent = ABC_WAKTU;
+                $('abcBar').style.width = '100%';
+                $('abcTimer').classList.remove('warn', 'danger');
+
                 var hrfEl = $('abcHuruf');
                 var btnAcak = $('btnAcakHuruf');
+                var btnGanti = $('btnGantiHuruf');
                 btnAcak.disabled = true;
+                if (btnGanti) btnGanti.disabled = true;
                 hrfEl.classList.remove('reveal');
                 hrfEl.classList.add('spin');
 
@@ -4836,6 +4869,7 @@
                     $('abcAcakWrap').style.display = 'none';
                     $('abcMainWrap').style.display = 'block';
                     btnAcak.disabled = false;
+                    if (btnGanti) btnGanti.disabled = false;
 
                     sfx('benar');
                     vib([60, 80]);
@@ -6031,6 +6065,10 @@
 
                 // --- abc
                 $('btnAcakHuruf').addEventListener('click', acakHurufAbc);
+                $('btnGantiHuruf').addEventListener('click', function () {
+                    toast('Mengacak huruf baru...');
+                    acakHurufAbc();
+                });
                 $('btnAbcLanjut').addEventListener('click', lanjutRondeAbc);
 
                 // --- impostor (pembalik kartu 3D)
