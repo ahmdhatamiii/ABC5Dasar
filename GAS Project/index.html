@@ -1,0 +1,4785 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <title>Nongkrong Arena — Main Bareng Teman</title>
+    <meta name="description"
+        content="Kumpulan mini-game nongkrong: ABC 5 Dasar, Impostor, Tebak Gambar, Ular Tangga. Gratis, tanpa install, main lewat HP bergiliran.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           NONGKRONG ARENA — MODERN ARCADE LOUNGE DESIGN SYSTEM
+           Bento Glass + Tactile Depth + Per-Game Vibrant Accents
+           ========================================================================== */
+        :root,
+        [data-theme="dark"] {
+            --bg: #090D16;
+            --bg-elev: #111827;
+            --bg-soft: #182235;
+            --surface: rgba(21, 29, 46, 0.86);
+            --surface-solid: #151D2E;
+            --surface-hover: #1C2740;
+            --ink: #F8FAFC;
+            --ink-2: #CBD5E1;
+            --muted: #8B9BB4;
+            --line: rgba(255, 255, 255, 0.09);
+            --line-strong: rgba(255, 255, 255, 0.16);
+            --line-2: rgba(255, 255, 255, 0.06);
+
+            --brand: #6366F1;
+            --brand-2: #818CF8;
+            --brand-glow: rgba(99, 102, 241, 0.35);
+            --brand-soft: rgba(99, 102, 241, 0.16);
+            --on-brand: #FFFFFF;
+
+            --accent: #F43F5E;
+            --accent-soft: rgba(244, 63, 94, 0.16);
+            --on-accent: #FFFFFF;
+
+            --good: #10B981;
+            --good-2: #34D399;
+            --good-soft: rgba(16, 185, 129, 0.15);
+            --bad: #FB7185;
+            --bad-soft: rgba(244, 63, 94, 0.15);
+            --warn: #FBBF24;
+            --warn-soft: rgba(245, 158, 11, 0.15);
+
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.32), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+            --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+
+            --r-xs: 8px;
+            --r-sm: 12px;
+            --r: 16px;
+            --r-lg: 22px;
+            --r-xl: 26px;
+            --t: .2s cubic-bezier(.22, 1, .36, 1);
+
+            --nav-bg: rgba(9, 13, 22, 0.78);
+            --ambient-1: rgba(99, 102, 241, 0.22);
+            --ambient-2: rgba(16, 185, 129, 0.14);
+            --ambient-3: rgba(244, 63, 94, 0.12);
+            --figure-bg: #F8FAFC;
+        }
+
+        [data-theme="light"] {
+            --bg: #F3F5FA;
+            --bg-elev: #FFFFFF;
+            --bg-soft: #E9EEF7;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-solid: #FFFFFF;
+            --surface-hover: #F8FAFC;
+            --ink: #0F172A;
+            --ink-2: #334155;
+            --muted: #64748B;
+            --line: rgba(15, 23, 42, 0.08);
+            --line-strong: rgba(15, 23, 42, 0.15);
+            --line-2: rgba(15, 23, 42, 0.06);
+
+            --brand: #4F46E5;
+            --brand-2: #6366F1;
+            --brand-glow: rgba(79, 70, 229, 0.25);
+            --brand-soft: rgba(79, 70, 229, 0.10);
+            --on-brand: #FFFFFF;
+
+            --accent: #E11D48;
+            --accent-soft: rgba(225, 29, 72, 0.10);
+            --on-accent: #FFFFFF;
+
+            --good: #059669;
+            --good-2: #10B981;
+            --good-soft: rgba(16, 185, 129, 0.12);
+            --bad: #E11D48;
+            --bad-soft: rgba(225, 29, 72, 0.10);
+            --warn: #D97706;
+            --warn-soft: rgba(217, 119, 6, 0.12);
+
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow: 0 8px 24px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.05);
+
+            --nav-bg: rgba(243, 245, 250, 0.82);
+            --ambient-1: rgba(99, 102, 241, 0.14);
+            --ambient-2: rgba(16, 185, 129, 0.10);
+            --ambient-3: rgba(244, 63, 94, 0.08);
+            --figure-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(600px 420px at 15% -5%, var(--ambient-1), transparent 70%),
+                radial-gradient(500px 380px at 90% 8%, var(--ambient-2), transparent 68%),
+                radial-gradient(460px 420px at 50% 105%, var(--ambient-3), transparent 72%);
+            background-attachment: fixed;
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+            font-size: 15px;
+            line-height: 1.55;
+            min-height: 100vh;
+            overscroll-behavior-y: none;
+            transition: background-color .3s ease, color .3s ease;
+        }
+
+        body.lock {
+            overflow: hidden;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+        }
+
+        /* Kerangka layar: terpusat, ergonomis untuk jempol */
+        .shell {
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            padding-top: max(12px, env(safe-area-inset-top));
+            background: var(--nav-bg);
+            backdrop-filter: saturate(180%) blur(18px);
+            -webkit-backdrop-filter: saturate(180%) blur(18px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav-brand-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #6366F1, #8B5CF6);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px var(--brand-glow);
+        }
+
+        .nav-brand-dot svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nav-title b {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+
+        .nav-title span {
+            display: block;
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .icon-btn:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: var(--on-brand);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px var(--brand-glow);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.94);
+        }
+
+        .icon-btn:hover svg {
+            stroke: var(--on-brand);
+        }
+
+        .icon-btn:focus-visible {
+            outline: 2px solid var(--brand-2);
+            outline-offset: 2px;
+        }
+
+        .icon-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--ink-2);
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke var(--t);
+        }
+
+        .icon-btn.ghost {
+            background: var(--bg-soft);
+            border-color: var(--line);
+            box-shadow: none;
+        }
+
+        /* Dropdown menu "Lainnya" */
+        .menu-wrap {
+            position: relative;
+        }
+
+        .menu {
+            position: absolute;
+            right: 0;
+            top: 46px;
+            width: 224px;
+            z-index: 60;
+            background: var(--surface-solid);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r);
+            box-shadow: var(--shadow-lg);
+            padding: 6px;
+            display: none;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .menu.open {
+            display: block;
+            animation: pop .18s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        @keyframes pop {
+            from {
+                opacity: 0;
+                transform: translateY(-8px) scale(.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .menu button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border: 0;
+            background: transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--ink-2);
+            transition: all var(--t);
+        }
+
+        .menu button:hover {
+            background: var(--brand-soft);
+            color: var(--ink);
+        }
+
+        .menu button svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .menu .sep {
+            height: 1px;
+            background: var(--line);
+            margin: 5px 8px;
+        }
+
+        /* ---------- KONTEN ---------- */
+        .main {
+            flex: 1;
+            padding: 20px 16px 96px;
+        }
+
+        .screen {
+            display: none;
+            animation: fade .28s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--brand-soft);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            color: var(--brand-2);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-pill i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--good-2);
+            box-shadow: 0 0 8px var(--good-2);
+            display: inline-block;
+        }
+
+        h1.page {
+            font-family: 'Outfit', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+            margin: 0 0 6px;
+            line-height: 1.15;
+            color: var(--ink);
+        }
+
+        p.lead {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        /* ---------- KARTU BENTO ---------- */
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow);
+            padding: 18px;
+        }
+
+        .card+.card {
+            margin-top: 14px;
+        }
+
+        .card h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            letter-spacing: -.2px;
+            color: var(--ink);
+        }
+
+        /* Kartu pilihan game — Bento dengan aksen per game */
+        .game-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .game-card {
+            --g-from: #6366F1;
+            --g-to: #8B5CF6;
+            --g-glow: rgba(99, 102, 241, 0.28);
+            width: 100%;
+            text-align: left;
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            padding: 16px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all var(--t);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(240px 120px at 0% 50%, var(--g-glow), transparent 72%);
+            opacity: .38;
+            transition: opacity var(--t);
+            pointer-events: none;
+        }
+
+        .game-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--g-from);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--g-from);
+        }
+
+        .game-card:hover::before {
+            opacity: .68;
+        }
+
+        .game-card:focus-visible {
+            outline: 2px solid var(--brand-2);
+            outline-offset: 2px;
+        }
+
+        .game-card:active {
+            transform: scale(0.985);
+        }
+
+        #gc-abc5 {
+            --g-from: #6366F1;
+            --g-to: #8B5CF6;
+            --g-glow: rgba(99, 102, 241, 0.30);
+        }
+
+        #gc-impostor {
+            --g-from: #F43F5E;
+            --g-to: #E11D48;
+            --g-glow: rgba(244, 63, 94, 0.28);
+        }
+
+        #gc-tebakgambar {
+            --g-from: #F59E0B;
+            --g-to: #EA580C;
+            --g-glow: rgba(245, 158, 11, 0.28);
+        }
+
+        #gc-ulartangga {
+            --g-from: #10B981;
+            --g-to: #0D9488;
+            --g-glow: rgba(16, 185, 129, 0.28);
+        }
+
+        .gc-ico {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--g-from), var(--g-to));
+            box-shadow: 0 8px 18px var(--g-glow);
+            position: relative;
+            z-index: 1;
+            transition: transform var(--t);
+        }
+
+        .game-card:hover .gc-ico {
+            transform: scale(1.06) rotate(-2deg);
+        }
+
+        .gc-ico svg {
+            width: 24px;
+            height: 24px;
+            stroke: #FFFFFF;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .gc-txt {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gc-txt b {
+            display: block;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            letter-spacing: -.2px;
+            margin-bottom: 3px;
+            color: var(--ink);
+        }
+
+        .gc-txt span {
+            display: block;
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .gc-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gc-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .3px;
+            color: var(--ink-2);
+            background: var(--bg-soft);
+            padding: 4px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--line-strong);
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .gc-arrow {
+            width: 16px;
+            height: 16px;
+            stroke: var(--muted);
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: transform var(--t), stroke var(--t);
+        }
+
+        .game-card:hover .gc-arrow {
+            transform: translateX(3px);
+            stroke: var(--g-from);
+        }
+
+        /* ---------- FORM ---------- */
+        label.fl {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink-2);
+            margin: 0 0 7px;
+        }
+
+        .inp {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1.5px solid var(--line-strong);
+            border-radius: var(--r-sm);
+            background: var(--bg-soft);
+            transition: all var(--t);
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .inp:hover {
+            border-color: var(--brand-2);
+        }
+
+        .inp:focus {
+            outline: none;
+            border-color: var(--brand);
+            background: var(--surface-solid);
+            box-shadow: 0 0 0 4px var(--brand-soft);
+        }
+
+        .inp::placeholder {
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .row .inp {
+            flex: 1;
+        }
+
+        /* Chips pemain */
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 100%;
+            background: var(--bg-soft);
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            padding: 6px 8px 6px 8px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+            animation: pop .18s ease;
+        }
+
+        .chip span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .chip button {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--surface-solid);
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all var(--t);
+            padding: 0;
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        .chip button:hover {
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+
+        /* Segmented pilihan */
+        .seg {
+            display: flex;
+            gap: 6px;
+            background: var(--bg-soft);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 5px;
+        }
+
+        .seg button {
+            flex: 1;
+            padding: 10px 8px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .seg button:hover {
+            color: var(--ink);
+        }
+
+        .seg button.on {
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: var(--on-brand);
+            box-shadow: 0 4px 12px var(--brand-glow);
+        }
+
+        /* ---------- GRUP PEMAIN TERSIMPAN ---------- */
+        .gchip {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            max-width: 100%;
+            background: var(--brand-soft);
+            border: 1px solid rgba(99, 102, 241, 0.32);
+            border-radius: 14px;
+            padding: 8px 9px 8px 13px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            transition: all var(--t);
+            animation: pop .18s ease;
+        }
+
+        .gchip:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: var(--on-brand);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px var(--brand-glow);
+        }
+
+        .gchip:hover .gsub {
+            color: rgba(255, 255, 255, .82);
+        }
+
+        .gchip:focus-visible {
+            outline: 2px solid var(--brand-2);
+            outline-offset: 2px;
+        }
+
+        .gchip .gname {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .gchip .gsub {
+            display: block;
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .gchip .gdel {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 0;
+            background: var(--surface-solid);
+            color: var(--muted);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all var(--t);
+            padding: 0;
+            font-size: 15px;
+            line-height: 1;
+        }
+
+        .gchip .gdel:hover {
+            background: var(--bad);
+            color: var(--on-accent);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--line);
+            margin: 18px 0 15px;
+        }
+
+        .konfirm {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+            background: var(--warn-soft);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: var(--r-sm);
+            padding: 12px 13px;
+            margin-top: 12px;
+            animation: pop .18s ease;
+        }
+
+        .konfirm p {
+            margin: 0;
+            flex: 1;
+            min-width: 150px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.45;
+        }
+
+        .konfirm button {
+            padding: 8px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface-solid);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--t);
+            color: var(--ink-2);
+        }
+
+        .konfirm button:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .konfirm button.ya {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: var(--on-brand);
+        }
+
+        .blok-info {
+            display: flex;
+            gap: 11px;
+            align-items: flex-start;
+            background: var(--brand-soft);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            border-radius: var(--r);
+            padding: 13px 14px;
+        }
+
+        .blok-info svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            stroke: var(--brand-2);
+            stroke-width: 2.1;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-top: 2px;
+        }
+
+        .blok-info p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--ink-2);
+            line-height: 1.5;
+        }
+
+        /* ---------- TOMBOL AKSI ---------- */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 15px 18px;
+            border: 0;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: -.1px;
+            transition: all var(--t);
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: var(--on-brand);
+            box-shadow: 0 8px 20px var(--brand-glow);
+        }
+
+        .btn:hover {
+            filter: brightness(1.06);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px var(--brand-glow);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--brand-2);
+            outline-offset: 2px;
+        }
+
+        .btn[disabled] {
+            opacity: .42;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            filter: grayscale(0.4);
+        }
+
+        .btn svg {
+            width: 19px;
+            height: 19px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .btn.sec {
+            background: var(--surface-solid);
+            color: var(--ink);
+            border: 1px solid var(--line-strong);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn.sec:hover {
+            background: var(--surface-hover);
+            border-color: var(--brand-2);
+            box-shadow: var(--shadow);
+        }
+
+        .btn.good {
+            background: linear-gradient(135deg, #059669, #10B981);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.30);
+        }
+
+        .btn.good:hover {
+            box-shadow: 0 12px 26px rgba(16, 185, 129, 0.40);
+        }
+
+        .btn.sm {
+            padding: 11px 14px;
+            font-size: 13.5px;
+            border-radius: 12px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .btn-row .btn {
+            width: auto;
+            flex: 1;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        /* ---------- TIMER ---------- */
+        .timer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--line-strong);
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+
+        .timer .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 22px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -1px;
+            color: var(--brand-2);
+            min-width: 54px;
+        }
+
+        .timer.warn .num {
+            color: var(--warn);
+        }
+
+        .timer.danger .num {
+            color: var(--bad);
+        }
+
+        .timer.danger {
+            border-color: var(--bad);
+            animation: pulse .9s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.25);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.12);
+            }
+        }
+
+        .tbar {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .tbar i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+            border-radius: 999px;
+            transition: width 1s linear, background var(--t);
+        }
+
+        .timer.warn .tbar i {
+            background: linear-gradient(90deg, #D97706, #FBBF24);
+        }
+
+        .timer.danger .tbar i {
+            background: linear-gradient(90deg, #E11D48, #FB7185);
+        }
+
+        /* ---------- SOAL ABC ---------- */
+        .soal {
+            background: linear-gradient(145deg, #4338CA 0%, #6366F1 52%, #7C3AED 100%);
+            border-radius: var(--r-xl);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 24px 20px;
+            text-align: center;
+            color: #FFFFFF;
+            margin-bottom: 16px;
+            box-shadow: 0 18px 40px rgba(79, 70, 229, 0.34);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .soal::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+            top: -80px;
+            right: -60px;
+            pointer-events: none;
+        }
+
+        .soal small {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .soal .kat {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -.3px;
+            line-height: 1.3;
+        }
+
+        .soal .hrf {
+            font-family: 'Outfit', sans-serif;
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -2px;
+            margin: 16px auto 0;
+            width: 104px;
+            height: 104px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            border-radius: 26px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+            transition: transform .15s ease, opacity .15s ease;
+        }
+
+        .soal .hrf.spin {
+            animation: hrfSpin .12s ease-in-out infinite;
+        }
+
+        @keyframes hrfSpin {
+            0% {
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+
+            40% {
+                transform: scale(1.12) rotateX(90deg);
+                opacity: .35;
+            }
+
+            100% {
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        .soal .hrf.reveal {
+            animation: hrfReveal .52s cubic-bezier(.2, .8, .2, 1.25);
+        }
+
+        @keyframes hrfReveal {
+            0% {
+                transform: scale(1.6) rotateX(90deg);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.08) rotateX(-8deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1) rotateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- CHECKLIST SKORING LISAN ---------- */
+        .score-box {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-top: 14px;
+        }
+
+        .score-box h3 {
+            font-family: 'Outfit', sans-serif;
+            margin: 0 0 4px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .score-box p {
+            margin: 0 0 14px;
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .p-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .p-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: all var(--t);
+            user-select: none;
+        }
+
+        .p-row:hover {
+            border-color: var(--brand-2);
+            background: var(--surface-hover);
+        }
+
+        .p-row.ok {
+            background: var(--good-soft);
+            border-color: var(--good);
+        }
+
+        .p-row .p-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .p-row .p-nm {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--ink);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .p-row .p-skor {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .p-row .p-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: var(--surface-solid);
+            border: 1px solid var(--line-strong);
+            color: var(--muted);
+            transition: all var(--t);
+            flex-shrink: 0;
+        }
+
+        .p-row.ok .p-badge {
+            background: var(--good);
+            border-color: var(--good);
+            color: #FFFFFF;
+        }
+
+        .p-row .p-badge svg {
+            width: 14px;
+            height: 14px;
+            stroke: currentColor;
+            stroke-width: 2.6;
+            fill: none;
+        }
+
+        .ans-reveal {
+            background: linear-gradient(135deg, var(--brand-soft), var(--good-soft));
+            border: 1.5px dashed var(--brand-2);
+            border-radius: var(--r);
+            padding: 16px;
+            text-align: center;
+            margin: 14px 0;
+            animation: pop .22s ease;
+        }
+
+        .ans-reveal small {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .ans-reveal .ans-txt {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -.3px;
+        }
+
+        /* ---------- IMPOSTOR ---------- */
+        .handoff {
+            text-align: center;
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--line);
+            border-radius: var(--r-xl);
+            padding: 28px 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .handoff .who {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 1.6px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+        }
+
+        .handoff .nm {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin: 6px 0 22px;
+            color: var(--ink);
+        }
+
+        .reveal {
+            border-radius: var(--r-lg);
+            background: linear-gradient(145deg, #BE123C 0%, #E11D48 52%, #F43F5E 100%);
+            color: #FFFFFF;
+            padding: 40px 20px;
+            text-align: center;
+            user-select: none;
+            -webkit-user-select: none;
+            box-shadow: 0 16px 36px rgba(225, 29, 72, 0.34);
+            transition: transform .14s ease, box-shadow .18s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .reveal:active {
+            transform: scale(.98);
+        }
+
+        .reveal.show {
+            box-shadow: 0 20px 44px rgba(244, 63, 94, 0.45);
+        }
+
+        .reveal small {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px;
+            letter-spacing: 1.3px;
+            font-weight: 700;
+            opacity: .8;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .reveal .kata {
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            line-height: 1.15;
+            filter: blur(12px);
+            opacity: .45;
+            transition: filter .16s ease, opacity .16s ease, transform .16s ease;
+        }
+
+        .reveal.show .kata {
+            filter: none;
+            opacity: 1;
+            transform: scale(1.04);
+        }
+
+        .reveal .hint {
+            margin-top: 14px;
+            font-size: 12px;
+            opacity: .82;
+            font-weight: 500;
+        }
+
+        .badge-dots {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .badge-dots i {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--line-strong);
+            transition: all var(--t);
+        }
+
+        .badge-dots i.done {
+            background: var(--good);
+        }
+
+        .badge-dots i.now {
+            width: 22px;
+            background: var(--accent);
+        }
+
+        /* Daftar pilih (voting & urutan) */
+        .pick {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            text-align: left;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 15px;
+            padding: 13px 15px;
+            margin-bottom: 9px;
+            cursor: pointer;
+            transition: all var(--t);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .pick:hover {
+            border-color: var(--brand-2);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+
+        .pick:focus-visible {
+            outline: 2px solid var(--brand-2);
+            outline-offset: 2px;
+        }
+
+        .pick .av {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--brand-soft);
+            color: var(--brand-2);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            display: grid;
+            place-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .pick .pn {
+            flex: 1;
+            font-weight: 600;
+            font-size: 14.5px;
+        }
+
+        .pick svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--muted);
+            stroke-width: 2.1;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke var(--t);
+        }
+
+        .pick:hover svg {
+            stroke: var(--brand-2);
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 26px 20px;
+            border-radius: var(--r-xl);
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .result-box .big {
+            font-size: 52px;
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+
+        .result-box h3 {
+            font-family: 'Outfit', sans-serif;
+            margin: 0 0 6px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.4px;
+        }
+
+        .result-box p {
+            margin: 0;
+            color: var(--ink-2);
+            font-size: 13.5px;
+        }
+
+        .result-box.win {
+            border-color: var(--good);
+            background: var(--good-soft);
+        }
+
+        .result-box.lose {
+            border-color: var(--bad);
+            background: var(--bad-soft);
+        }
+
+        /* ---------- TEBAK GAMBAR ---------- */
+        .figure {
+            background: var(--figure-bg);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-xl);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            display: grid;
+            place-items: center;
+            min-height: 224px;
+        }
+
+        .figure svg {
+            width: 100%;
+            max-width: 215px;
+            height: auto;
+            display: block;
+        }
+
+        .figure img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .fallback {
+            text-align: center;
+            padding: 16px;
+            color: #1E293B;
+        }
+
+        .fallback svg.i {
+            width: 34px;
+            height: 34px;
+            stroke: #D97706;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            margin-bottom: 10px;
+        }
+
+        .fallback p {
+            margin: 0;
+            font-size: 14.5px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        /* ---------- HASIL ---------- */
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .metric {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--t);
+        }
+
+        .metric:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .metric .mv {
+            font-family: 'Outfit', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--brand-2);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .metric .ml {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-top: 3px;
+            line-height: 1.3;
+        }
+
+        .rank {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            margin-bottom: 9px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--t);
+        }
+
+        .rank:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .rank.first {
+            border: 1.5px solid #F59E0B;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), var(--surface));
+            box-shadow: 0 10px 24px rgba(245, 158, 11, 0.14);
+        }
+
+        .rank.last {
+            border: 1.5px solid var(--bad);
+            background: linear-gradient(135deg, var(--bad-soft), var(--surface));
+        }
+
+        .rank.last .pos {
+            background: var(--bad);
+            border-color: transparent;
+            color: #FFFFFF;
+        }
+
+        .tod-banner {
+            margin-top: 16px;
+            padding: 18px;
+            border-radius: var(--r-lg);
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), var(--surface));
+            border: 1.5px solid rgba(244, 63, 94, 0.42);
+            box-shadow: 0 10px 26px rgba(244, 63, 94, 0.14);
+            text-align: center;
+        }
+
+        .tod-banner small {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--bad);
+            background: var(--bad-soft);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .tod-banner h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0 0 4px;
+            color: var(--ink);
+        }
+
+        .tod-banner p {
+            margin: 0 0 14px;
+            font-size: 13px;
+            color: var(--ink-2);
+            line-height: 1.45;
+        }
+
+        .btn.danger {
+            background: linear-gradient(135deg, #E11D48, #F43F5E);
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.34);
+        }
+
+        .btn.danger:hover {
+            box-shadow: 0 12px 26px rgba(244, 63, 94, 0.45);
+        }
+
+        .rank .pos {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 11px;
+            background: var(--bg-soft);
+            border: 1px solid var(--line-strong);
+            display: grid;
+            place-items: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .rank.first .pos {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            border-color: transparent;
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .rank .rn {
+            flex: 1;
+            font-weight: 700;
+            font-size: 15px;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .rank .rs {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 19px;
+            color: var(--brand-2);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.4px;
+        }
+
+        .rank .rs small {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0;
+            margin-left: 3px;
+        }
+
+        /* daftar aturan */
+        .rules {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            counter-reset: r;
+        }
+
+        .rules li {
+            position: relative;
+            padding: 0 0 13px 32px;
+            font-size: 13.5px;
+            color: var(--ink-2);
+            counter-increment: r;
+            line-height: 1.55;
+        }
+
+        .rules li:last-child {
+            padding-bottom: 0;
+        }
+
+        .rules li::before {
+            content: counter(r);
+            position: absolute;
+            left: 0;
+            top: 1px;
+            width: 22px;
+            height: 22px;
+            border-radius: 7px;
+            background: var(--brand-soft);
+            color: var(--brand-2);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+        }
+
+        /* overlay aturan */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            display: none;
+            overflow-y: auto;
+            padding: 16px;
+            background: rgba(5, 8, 16, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .overlay.open {
+            display: block;
+            animation: fade .2s ease;
+        }
+
+        .ov-sheet {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--bg-elev);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-xl);
+            padding: 20px 16px calc(28px + env(safe-area-inset-bottom));
+            box-shadow: var(--shadow-lg);
+            animation: pop .22s ease;
+        }
+
+        .ov-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .ov-head .page {
+            flex: 1;
+            margin: 0;
+            font-size: 22px;
+        }
+
+        .ov-foot {
+            margin-top: 16px;
+        }
+
+        /* toast */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translate(-50%, 80px);
+            z-index: 90;
+            background: var(--ink);
+            color: var(--bg);
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: all .28s cubic-bezier(.2, .8, .2, 1);
+            pointer-events: none;
+            max-width: 88vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        /* confetti */
+        #confetti {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 80;
+            display: none;
+        }
+
+        /* layar sentuh */
+        @media (hover:none) {
+            .game-card:hover,
+            .btn:hover,
+            .pick:hover,
+            .metric:hover,
+            .rank:hover,
+            .icon-btn:hover {
+                transform: none;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* ---------- ULAR TANGGA ---------- */
+        .ut-hero {
+            background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+            color: #FFFFFF;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--r-xl);
+            margin-bottom: 14px;
+            box-shadow: 0 14px 32px rgba(16, 185, 129, 0.28);
+        }
+
+        .ut-hero small {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 3px 10px;
+            border-radius: 999px;
+            letter-spacing: 1.2px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .ut-hero h1 {
+            margin: 8px 0 4px;
+            font-size: 26px;
+            letter-spacing: -.6px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .ut-hero p {
+            margin: 0;
+            opacity: .88;
+            font-size: 13px;
+        }
+
+        .ut-board {
+            background: var(--surface-solid);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .ut-board svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .ut-token {
+            transition: transform .18s ease;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+        }
+
+        .ut-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 14px;
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .ut-die {
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            background: var(--bg-soft);
+            border: 1.5px solid var(--line-strong);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            place-items: center;
+            color: var(--ink);
+        }
+
+        .ut-die svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .ut-die.rolling {
+            animation: ut-roll .22s ease-in-out infinite;
+        }
+
+        @keyframes ut-roll {
+            0% {
+                transform: rotate(-14deg) translateY(0);
+            }
+
+            50% {
+                transform: rotate(16deg) translateY(-8px) scale(1.06);
+            }
+
+            100% {
+                transform: rotate(-14deg) translateY(0);
+            }
+        }
+
+        .ut-action {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ut-action b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        #utRoll {
+            width: 100%;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #059669, #10B981);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+        }
+
+        #utStatus {
+            min-height: 40px;
+            font-size: 13px;
+            color: var(--ink-2);
+            margin: 14px 2px;
+            overflow-wrap: anywhere;
+            padding: 10px 14px;
+            background: var(--bg-soft);
+            border-radius: 12px;
+            border: 1px solid var(--line);
+        }
+
+        .ut-players {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .ut-player {
+            padding: 12px;
+            background: var(--surface);
+            border: 1.5px solid var(--line);
+            border-radius: 14px;
+            font-size: 12.5px;
+            overflow-wrap: anywhere;
+            transition: all var(--t);
+        }
+
+        .ut-player.active {
+            border-color: var(--good);
+            background: var(--good-soft);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
+        }
+
+        .ut-dot {
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            color: #fff;
+            font-weight: 800;
+            font-size: 11px;
+            margin-right: 6px;
+        }
+
+        .ut-legend {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 10px;
+            padding: 0 4px;
+        }
+
+        /* Truth or Dare popup */
+        .tod-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 75;
+            background: rgba(5, 8, 16, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            place-items: center;
+            padding: 18px;
+        }
+
+        .tod-overlay.open {
+            display: grid;
+            animation: fade .22s ease;
+        }
+
+        .tod-card {
+            max-width: 390px;
+            width: 100%;
+            background: var(--bg-elev);
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-xl);
+            padding: 26px 22px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: pop .22s ease;
+        }
+
+        .tod-card h2 {
+            margin: 0 0 6px;
+            font-size: 24px;
+            color: var(--ink);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .tod-card .tod-who {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin: 0 0 18px;
+        }
+
+        .tod-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .tod-btns button {
+            flex: 1;
+            padding: 14px 8px;
+            border: 1.5px solid var(--line-strong);
+            border-radius: 14px;
+            background: var(--bg-soft);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .tod-btns button.truth {
+            color: var(--brand-2);
+        }
+
+        .tod-btns button.dare {
+            color: var(--accent);
+        }
+
+        .tod-btns button.on {
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px var(--brand-glow);
+        }
+
+        .tod-btns button.dare.on {
+            background: linear-gradient(135deg, #E11D48, #F43F5E);
+            box-shadow: 0 6px 16px rgba(244, 63, 94, 0.32);
+        }
+
+        .tod-prompt {
+            background: var(--bg-soft);
+            border: 1.5px dashed var(--line-strong);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            min-height: 62px;
+            line-height: 1.55;
+            display: grid;
+            place-items: center;
+        }
+
+        /* foto pemain */
+        .chip-av {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 1.5px solid var(--brand-2);
+        }
+
+        .chip-av-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1.5px dashed var(--line-strong);
+            background: var(--surface-solid);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all var(--t);
+        }
+
+        .chip-av-btn:hover {
+            border-color: var(--brand-2);
+            background: var(--brand-soft);
+        }
+
+        .chip-av-btn svg {
+            width: 13px;
+            height: 13px;
+            stroke: var(--muted);
+            stroke-width: 2;
+            fill: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+
+        <!-- ============================ NAVBAR ============================ -->
+        <nav class="nav">
+            <button class="icon-btn ghost" id="btnBack" aria-label="Kembali" style="display:none">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <div class="nav-brand-dot" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z" />
+                </svg>
+            </div>
+            <div class="nav-title">
+                <b id="navTitle">Nongkrong Arena</b>
+                <span id="navSub">Pilih permainan buat seru-seruan</span>
+            </div>
+            <button class="icon-btn" id="btnSound" aria-label="Hidup matikan suara">
+                <svg viewBox="0 0 24 24" id="icoSound">
+                    <path d="M11 5L6 9H2v6h4l5 4z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                </svg>
+            </button>
+            <button class="icon-btn" id="btnTheme" aria-label="Ganti tema warna">
+                <svg viewBox="0 0 24 24" id="icoTheme">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                </svg>
+            </button>
+            <div class="menu-wrap">
+                <button class="icon-btn" id="btnMenu" aria-label="Menu lainnya" aria-haspopup="true"
+                    aria-expanded="false">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                </button>
+                <div class="menu" id="menu" role="menu">
+                    <button data-act="home"><svg viewBox="0 0 24 24">
+                            <path d="M3 10.5L12 3l9 7.5V21H3z" />
+                        </svg>Menu Utama</button>
+                    <button data-act="aturan"><svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>Aturan Main</button>
+                    <button data-act="getar"><svg viewBox="0 0 24 24">
+                            <rect x="7" y="3" width="10" height="18" rx="2" />
+                            <path d="M2 9v6M22 9v6" />
+                        </svg><span id="txtGetar">Getar: Aktif</span></button>
+                    <button data-act="reset"><svg viewBox="0 0 24 24">
+                            <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" />
+                        </svg>Reset Sesi</button>
+                    <div class="sep"></div>
+                    <button data-act="ulang"><svg viewBox="0 0 24 24">
+                            <path d="M4 5v5h5" />
+                            <path d="M20 19v-5h-5" />
+                            <path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4" />
+                        </svg>Main Lagi</button>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main">
+
+            <!-- ============================ HOME ============================ -->
+            <section class="screen active" id="scr-home">
+                <div class="hero-pill"><i></i> Pass &amp; Play &middot; Tanpa Daftar</div>
+                <h1 class="page">Mau main apa malam ini?</h1>
+                <p class="lead">Empat mini-game seru buat nongkrong bareng. Cukup satu HP dioper bergiliran, langsung
+                    gas main.</p>
+
+                <div class="game-grid">
+                    <button class="game-card" id="gc-abc5">
+                        <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                <path d="M4 19V5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+                                <path d="M14 3v5h5M8 13h8M8 17h5" />
+                            </svg></span>
+                        <span class="gc-txt">
+                            <b>ABC 5 Dasar</b>
+                            <span>Kategori plus huruf acak. Adu cepat sebut kata sebelum waktu habis.</span>
+                        </span>
+                        <span class="gc-right">
+                            <span class="gc-tag">2-8 org</span>
+                            <svg class="gc-arrow" viewBox="0 0 24 24">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </span>
+                    </button>
+
+                    <button class="game-card" id="gc-impostor">
+                        <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3.2" />
+                                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                                <path d="M17 4l4 4-4 4" />
+                                <path d="M21 8h-6" />
+                            </svg></span>
+                        <span class="gc-txt">
+                            <b>Impostor</b>
+                            <span>Satu orang dapat kata beda. Debat &amp; cari siapa yang menyamar.</span>
+                        </span>
+                        <span class="gc-right">
+                            <span class="gc-tag">4-12 org</span>
+                            <svg class="gc-arrow" viewBox="0 0 24 24">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </span>
+                    </button>
+
+                    <button class="game-card" id="gc-tebakgambar">
+                        <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="16" rx="2" />
+                                <circle cx="8.5" cy="9.5" r="1.8" />
+                                <path d="M3 16l5-4 4 3 3-3 6 5" />
+                            </svg></span>
+                        <span class="gc-txt">
+                            <b>Tebak Gambar</b>
+                            <span>Ilustrasi muncul satu per satu. Siapa paling cepat nebak, dia menang.</span>
+                        </span>
+                        <span class="gc-right">
+                            <span class="gc-tag">1-8 org</span>
+                            <svg class="gc-arrow" viewBox="0 0 24 24">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </span>
+                    </button>
+
+                    <button class="game-card" id="gc-ulartangga">
+                        <span class="gc-ico"><svg viewBox="0 0 24 24">
+                                <path d="M5 21V3M11 21V3M5 6h6M5 11h6M5 16h6M16 3c8 0-4 8 2 11s3 7-2 7" />
+                            </svg></span>
+                        <span class="gc-txt">
+                            <b>Ular Tangga</b>
+                            <span>Lempar dadu, kejar petak 100. Kena ular? Siap-siap Truth or Dare!</span>
+                        </span>
+                        <span class="gc-right">
+                            <span class="gc-tag">2-8 org</span>
+                            <svg class="gc-arrow" viewBox="0 0 24 24">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+
+                <div class="card" style="margin-top:18px">
+                    <h2>Siap main?</h2>
+                    <p class="lead" style="margin-bottom:14px">Semua skor hanya tersimpan selama sesi aktif. Tutup
+                        halaman, mulai dari nol lagi.</p>
+                    <button class="btn sec" id="btnCara"><svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>Cara Main Singkat</button>
+                </div>
+            </section>
+
+            <!-- ============================ SETUP ============================ -->
+            <section class="screen" id="scr-setup">
+                <h1 class="page" id="setupTitle">Siapa saja yang main?</h1>
+                <p class="lead" id="setupLead">Tulis nama satu per satu, lalu tekan Tambah.</p>
+
+                <div class="card" id="cardGrup" style="display:none">
+                    <h2>Grup tersimpan</h2>
+                    <div class="chips" id="grupWrap"></div>
+                    <p style="margin:10px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.5">
+                        Ketuk nama grup untuk memasukkan pemainnya sekaligus. Ketuk &times; untuk menghapus grup.
+                    </p>
+                </div>
+
+                <div class="card" id="cardGrupBlok" style="display:none">
+                    <div class="blok-info">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 9v4M12 17h.01" />
+                            <path d="M10.3 3.9L2.4 17a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
+                        </svg>
+                        <p id="txtGrupBlok">Perangkat atau browser ini memblokir penyimpanan lokal, jadi grup tidak bisa
+                            disimpan. Permainan tetap bisa dimainkan seperti biasa.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <label class="fl" for="inpNama">Nama pemain</label>
+                    <div class="row">
+                        <input class="inp" id="inpNama" type="text" placeholder="Contoh: Budi" maxlength="16"
+                            autocomplete="off" enterkeyhint="done">
+                        <button class="btn" id="btnTambah" style="width:auto;padding:13px 18px"
+                            aria-label="Tambah pemain">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="chipsWrap" style="margin-top:14px"></div>
+                    <p id="setupHint" style="margin:12px 0 0;font-size:12.5px;color:var(--muted);font-weight:500"></p>
+
+                    <div class="divider" id="divSimpanGrup"></div>
+                    <label class="fl" for="inpNamaGrup">Simpan daftar ini jadi grup</label>
+                    <div class="row">
+                        <input class="inp" id="inpNamaGrup" type="text" placeholder="Contoh: Geng Nongkrong"
+                            maxlength="24" autocomplete="off" enterkeyhint="done">
+                        <button class="btn sec" id="btnSimpanGrup" style="width:auto;padding:13px 18px"
+                            aria-label="Simpan sebagai grup" disabled>
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                <path d="M17 21v-8H7v8M7 3v5h8" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="konfirmWrap"></div>
+                </div>
+
+                <div class="card" id="cardRonde">
+                    <h2>Jumlah ronde</h2>
+                    <div class="seg" id="segRonde">
+                        <button data-v="5">5 ronde</button>
+                        <button data-v="10" class="on">10 ronde</button>
+                        <button data-v="15">15 ronde</button>
+                        <button data-v="20">20 ronde</button>
+                    </div>
+                </div>
+
+                <div class="card" id="cardImpostor" style="display:none">
+                    <h2>Jumlah impostor</h2>
+                    <div class="seg" id="segImpostor"></div>
+                    <p id="impOpsiHint"
+                        style="margin:12px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.5"></p>
+                </div>
+
+                <div class="stack">
+                    <button class="btn" id="btnMulai"><svg viewBox="0 0 24 24">
+                            <path d="M6 4l14 8-14 8z" />
+                        </svg>Mulai Main</button>
+                </div>
+            </section>
+
+            <!-- ============================ ABC 5 DASAR ============================ -->
+            <section class="screen" id="scr-abc">
+                <div class="timer" id="abcTimer">
+                    <span class="num" id="abcNum">30</span>
+                    <span class="tbar"><i id="abcBar" style="width:100%"></i></span>
+                </div>
+
+                <div class="soal">
+                    <small id="abcKatLbl">Kategori</small>
+                    <div class="kat" id="abcKat">-</div>
+                    <div class="hrf" id="abcHuruf">?</div>
+                </div>
+
+                <div id="abcAcakWrap" style="margin-bottom:14px">
+                    <button class="btn" id="btnAcakHuruf"><svg viewBox="0 0 24 24">
+                            <path d="M4 5v5h5" />
+                            <path d="M20 19v-5h-5" />
+                            <path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4" />
+                        </svg>Acak Huruf &amp; Mulai Berebutan</button>
+                </div>
+
+                <div id="abcMainWrap" style="display:none">
+                    <div class="blok-info" style="margin-bottom:14px">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 8v4M12 16h.01" />
+                        </svg>
+                        <p>Adu cepat sebutkan kata secara lisan diawali huruf <b id="abcHuruf2">-</b>. Centang siapa
+                            saja yang berhasil menjawab (yang tidak menjawab atau menjawab terakhir tidak dapat poin).
+                        </p>
+                    </div>
+
+                    <div class="score-box">
+                        <h3>Centang Pemain yang Berhasil Menjawab</h3>
+                        <p>Pemain yang dicentang otomatis mendapat <b>+1 poin</b>.</p>
+                        <div class="p-checklist" id="abcChecklist"></div>
+                    </div>
+
+                    <div class="stack">
+                        <button class="btn good" id="btnAbcLanjut"><svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                            </svg>Lanjut Ronde Berikutnya</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- scr-verify dipertahankan sebagai layar kosong tak terpakai -->
+            <section class="screen" id="scr-verify" style="display:none">
+                <div id="verifyList"></div>
+                <span id="vSah">0</span><span id="vPoin">0</span>
+                <button id="btnVerifSelesai" style="display:none"></button>
+            </section>
+
+            <!-- ============================ IMPOSTOR: SERAH TERIMA ============================ -->
+            <section class="screen" id="scr-handoff">
+                <div class="handoff">
+                    <div class="who">Oper HP ke</div>
+                    <div class="nm" id="hoNama">-</div>
+                    <div class="reveal" id="revealBox" role="button" tabindex="0"
+                        aria-label="Tekan dan tahan untuk melihat kata rahasia">
+                        <small>Tekan &amp; tahan untuk melihat kata</small>
+                        <div class="kata" id="hoKata">RAHASIA</div>
+                        <div class="hint" id="hoHint">Lepas untuk menyembunyikan kembali</div>
+                    </div>
+                    <div class="badge-dots" id="hoDots"></div>
+                </div>
+                <div class="stack">
+                    <button class="btn sec" id="btnHoLanjut" disabled>Sudah lihat, oper ke berikutnya</button>
+                </div>
+                <p class="lead" style="text-align:center;margin-top:12px">Jangan sampai kelihatan pemain lain.</p>
+            </section>
+
+            <!-- ============================ IMPOSTOR: DISKUSI ============================ -->
+            <section class="screen" id="scr-diskusi">
+                <div class="timer" id="dkTimer">
+                    <span class="num" id="dkNum">3:00</span>
+                    <span class="tbar"><i id="dkBar" style="width:100%"></i></span>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+                        <h2 style="margin:0;flex:1">Urutan bicara</h2>
+                        <button class="btn sm sec" id="btnAcakUlang" style="width:auto"
+                            aria-label="Acak ulang urutan bicara">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 5v5h5" />
+                                <path d="M20 19v-5h-5" />
+                                <path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="urutanWrap"></div>
+                    <p id="urutanHint"
+                        style="margin:12px 0 0;font-size:12px;color:var(--muted);font-weight:500;line-height:1.5">
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h2>Waktunya saling menyelidiki</h2>
+                    <p style="margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.6">Sebutkan ciri katamu tanpa
+                        menyebut katanya, urut dari daftar di atas. Yang keterangannya aneh, curigai.</p>
+                </div>
+
+                <div class="stack">
+                    <button class="btn good" id="btnKeVote"><svg viewBox="0 0 24 24">
+                            <path d="M9 11l3 3L22 4" />
+                            <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+                        </svg>Sudah, Saatnya Voting</button>
+                    <button class="btn sec" id="btnTambahWaktu"><svg viewBox="0 0 24 24">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>Tambah 1 Menit</button>
+                </div>
+            </section>
+
+            <!-- ============================ IMPOSTOR: VOTING ============================ -->
+            <section class="screen" id="scr-vote">
+                <h1 class="page">Siapa yang dicurigai?</h1>
+                <p class="lead">Satu suara untuk meja ini. Pemain yang sudah gugur tidak bisa dipilih.</p>
+                <div id="voteList"></div>
+                <div class="stack">
+                    <button class="btn" id="btnVote" disabled><svg viewBox="0 0 24 24">
+                            <path d="M3 12h18M12 3v18" />
+                        </svg>Buka Hasil Voting</button>
+                </div>
+            </section>
+
+            <!-- ============================ IMPOSTOR: HASIL VOTING ============================ -->
+            <section class="screen" id="scr-impReveal">
+                <div class="result-box" id="impResult">
+                    <div class="big" id="irIcon">&#128373;</div>
+                    <h3 id="irTitle">-</h3>
+                    <p id="irDesc">-</p>
+                </div>
+
+                <div class="card" style="margin-top:14px">
+                    <h2>Status pemain</h2>
+                    <div id="irStatus"></div>
+                </div>
+
+                <div class="card" id="cardKataRahasia" style="display:none">
+                    <h2>Kata rahasianya</h2>
+                    <div
+                        style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)">
+                        <span style="font-size:13.5px;color:var(--muted);font-weight:600">Pemain biasa</span>
+                        <b id="irKataA" style="font-size:14.5px">-</b>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:10px 0 0">
+                        <span style="font-size:13.5px;color:var(--muted);font-weight:600">Impostor (<span
+                                id="irImpNama">-</span>)</span>
+                        <b id="irKataB" style="font-size:14.5px">-</b>
+                    </div>
+                </div>
+
+                <div class="stack">
+                    <button class="btn" id="btnImpLagi"><svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>Putaran Berikutnya</button>
+                </div>
+            </section>
+
+            <!-- ============================ TEBAK GAMBAR ============================ -->
+            <section class="screen" id="scr-gambar">
+                <div class="timer" id="gbTimer">
+                    <span class="num" id="gbNum">30</span>
+                    <span class="tbar"><i id="gbBar" style="width:100%"></i></span>
+                </div>
+
+                <p class="lead" style="margin-bottom:12px">Ronde <b id="gbRonde">1</b> dari <b id="gbTotal">10</b>
+                    &middot; Adu Cepat di Meja</p>
+
+                <div class="figure" id="gbFigure"></div>
+
+                <div id="gbAnsWrap" style="display:none" class="ans-reveal">
+                    <small>Kunci Jawaban Resmi</small>
+                    <div class="ans-txt" id="gbKunciTxt">-</div>
+                </div>
+
+                <div class="btn-row" id="gbAksiAwal" style="margin-bottom:14px">
+                    <button class="btn sm sec" id="btnGbBukaKunci"><svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 16v-4M12 8h.01" />
+                        </svg>Buka Kunci Jawaban</button>
+                </div>
+
+                <div class="score-box" id="gbScoreBox">
+                    <h3>Centang Pemain yang Berhasil Menebak</h3>
+                    <p>Pemain yang berhasil menebak sebelum orang terakhir dapat <b>+1 poin</b>.</p>
+                    <div class="p-checklist" id="gbChecklist"></div>
+                </div>
+
+                <div class="stack">
+                    <button class="btn good" id="btnGbLanjut"><svg viewBox="0 0 24 24">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>Lanjut Ronde Berikutnya</button>
+                </div>
+            </section>
+
+            <!-- ============================ ULAR TANGGA ============================ -->
+            <section class="screen" id="scr-ulartangga">
+                <header class="ut-hero">
+                    <small>ARCADE BOARD &middot; 100 PETAK</small>
+                    <h1>Ular Tangga</h1>
+                    <p>Seratus petak. Satu tujuan. Kena ular siap-siap Truth or Dare!</p>
+                </header>
+                <div class="ut-board" id="utBoard"></div>
+                <div class="ut-legend">
+                    <span>Tangga hijau: naik</span>
+                    <span>Ular merah: turun</span>
+                    <span>Tujuan: 100</span>
+                </div>
+                <div class="ut-controls">
+                    <div class="ut-die" id="utDie" role="img" aria-label="Dadu 1"></div>
+                    <div class="ut-action">
+                        <b id="utTurn"></b>
+                        <button class="btn" id="utRoll">Lempar Dadu</button>
+                    </div>
+                </div>
+                <p id="utStatus" role="status" aria-live="polite"></p>
+                <div class="ut-players" id="utPlayers"></div>
+                <div class="stack">
+                    <button class="btn sec" id="utAgain">Main Lagi &middot; Papan Baru</button>
+                </div>
+            </section>
+
+            <!-- Truth or Dare popup -->
+            <div class="tod-overlay" id="todOverlay">
+                <div class="tod-card">
+                    <h2>Truth or Dare?</h2>
+                    <p class="tod-who" id="todWho">-</p>
+                    <div class="tod-btns">
+                        <button class="truth" id="todTruth">Truth</button>
+                        <button class="dare" id="todDare">Dare</button>
+                    </div>
+                    <div class="tod-prompt" id="todPrompt">Pilih Truth atau Dare dulu.</div>
+                    <button class="btn" id="todDone">Selesai, Lanjut Main</button>
+                </div>
+            </div>
+
+            <!-- ============================ HASIL ============================ -->
+            <section class="screen" id="scr-hasil">
+                <h1 class="page" id="hsTitle">Selesai!</h1>
+                <p class="lead" id="hsSub">Inilah papan skor sesi ini.</p>
+
+                <div class="podium" id="hsMetrics"></div>
+                <div id="hsRanks"></div>
+
+                <div class="tod-banner" id="hsTodBox" style="display:none">
+                    <small>Hukuman Poin Terendah</small>
+                    <h3 id="hsTodTitle">Waktunya Truth or Dare!</h3>
+                    <p id="hsTodDesc">-</p>
+                    <button class="btn danger" id="btnHasilTod"><svg viewBox="0 0 24 24">
+                            <path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z" />
+                        </svg>Buka Truth or Dare</button>
+                </div>
+
+                <div class="stack">
+                    <button class="btn" id="btnMainLagi"><svg viewBox="0 0 24 24">
+                            <path d="M4 5v5h5" />
+                            <path d="M20 19v-5h-5" />
+                            <path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4" />
+                        </svg>Main Lagi</button>
+                    <button class="btn sec" id="btnKeMenu"><svg viewBox="0 0 24 24">
+                            <path d="M3 10.5L12 3l9 7.5V21H3z" />
+                        </svg>Menu Utama</button>
+                </div>
+            </section>
+
+            <!-- ============================ ATURAN (OVERLAY) ============================ -->
+            <div class="overlay" id="ov-aturan" role="dialog" aria-modal="true" aria-label="Aturan main">
+                <div class="ov-sheet">
+                    <div class="ov-head">
+                        <h1 class="page">Aturan Main</h1>
+                        <button class="icon-btn" id="btnAturanBalik" aria-label="Tutup aturan">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M18 6L6 18M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="lead">Cara cepat biar tidak ada yang berdebat soal aturan.</p>
+                    <div class="card">
+                        <h2>ABC 5 Dasar</h2>
+                        <ol class="rules" id="rlAbc"></ol>
+                    </div>
+                    <div class="card">
+                        <h2>Impostor</h2>
+                        <ol class="rules" id="rlImp"></ol>
+                    </div>
+                    <div class="card">
+                        <h2>Tebak Gambar</h2>
+                        <ol class="rules" id="rlGb"></ol>
+                    </div>
+                    <div class="card">
+                        <h2>Ular Tangga</h2>
+                        <ol class="rules">
+                            <li>2&ndash;8 pemain bergiliran melempar dadu. Semua pemain harus mendapat angka 6 untuk
+                                masuk papan.</li>
+                            <li>Tangga membawa naik, kepala ular membawa turun. Letaknya diacak setiap permainan baru.
+                            </li>
+                            <li>Jika dadu melebihi 100, pion mundur sejumlah kelebihan (contoh: di 98, dapat 5, mundur
+                                ke 97).</li>
+                            <li>Pemain yang kena ular harus memilih Truth or Dare sebagai hukuman!</li>
+                            <li>Pemain pertama di petak 100 menang. Main Lagi mengulang posisi dan mengacak papan.</li>
+                        </ol>
+                    </div>
+                    <div class="ov-foot">
+                        <button class="btn sec" id="btnAturanTutup"><svg viewBox="0 0 24 24">
+                                <path d="M19 12H5M12 19l-7-7 7-7" />
+                            </svg>Balik ke Permainan</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <canvas id="confetti"></canvas>
+    <div class="toast" id="toast"></div>
+
+    <script id="serverBankData"
+        type="application/json"><?!= typeof bankKonten !== 'undefined' ? bankKonten : '' ?></script>
+    <script>
+        /* ==========================================================================
+           NONGKRONG ARENA — logika permainan (murni sisi klien, mode pass-and-play)
+           Catatan: seluruh string dibangun dengan penggabungan klasik (+ '...')
+           untuk menghindari nested template literal pada parser Apps Script.
+           ========================================================================== */
+        (function () {
+            'use strict';
+
+            // ---------------------------------------------------------------- STATE
+            var S = {
+                bank: null,
+                pemain: [],
+                game: null,
+                rondeTotal: 5,
+                jumlahImpostor: 1,
+                soalTerpakai: {},
+                suara: true,
+                getar: true,
+                abc: null,
+                imp: null,
+                gb: null,
+                ut: null,
+                lewatSisa: 3
+            };
+
+            // ---------------------------------------------------------------- UTIL
+            function $(id) { return document.getElementById(id); }
+            function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
+            function esc(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+            function acak(n) { return Math.floor(Math.random() * n); }
+            function kocok(arr) {
+                var a = arr.slice(), i, j, t;
+                for (i = a.length - 1; i > 0; i--) { j = acak(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; }
+                return a;
+            }
+            function normal(s) {
+                return String(s).toLowerCase()
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+            function inisial(n) { return (String(n).trim().charAt(0) || '?').toUpperCase(); }
+
+            function toast(msg) {
+                var t = $('toast'); t.textContent = msg; t.classList.add('show');
+                clearTimeout(t._tm);
+                t._tm = setTimeout(function () { t.classList.remove('show'); }, 2200);
+            }
+
+            // ---------------------------------------------------------------- RIWAYAT ANTI-ULANG
+            // Melacak soal mana yang sudah pernah dipakai, supaya kata/gambar/soal tidak
+            // berulang. Disimpan di perangkat memakai localStorage yang sama dengan modul grup.
+            // Kalau penyimpanan diblokir, fitur ini mati dengan tenang: soal tetap diacak,
+            // hanya tidak dijamin anti-ulang.
+            var KUNCI_RIWAYAT = 'nongkrong_riwayat_v1';
+            // Tema dipilih sekali, dipakai terus. Disimpan terpisah dari riwayat soal.
+            var KUNCI_TEMA = 'nongkrong_tema_v1';
+
+            function bacaRiwayat() {
+                if (!grupTersedia) return {};
+                try {
+                    var mentah = window.localStorage.getItem(KUNCI_RIWAYAT);
+                    if (!mentah) return {};
+                    var data = JSON.parse(mentah);
+                    if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+                    var bersih = {};
+                    Object.keys(data).forEach(function (k) {
+                        if (Array.isArray(data[k])) {
+                            bersih[k] = data[k].filter(function (n) {
+                                return (typeof n === 'number' && n >= 0) || (typeof n === 'string' && n.length > 0);
+                            });
+                        }
+                    });
+                    return bersih;
+                } catch (e) {
+                    try { window.localStorage.removeItem(KUNCI_RIWAYAT); } catch (e2) { }
+                    return {};
+                }
+            }
+
+            function tulisRiwayat(r) {
+                if (!grupTersedia) return;
+                try { window.localStorage.setItem(KUNCI_RIWAYAT, JSON.stringify(r)); } catch (e) { }
+            }
+
+            /**
+             * Mengambil indeks soal yang belum pernah dipakai untuk jenis tertentu.
+             * Kalau semua sudah terpakai (stok habis), riwayat jenis itu direset otomatis
+             * sehingga tidak mungkin gagal mengembalikan indeks.
+             */
+            function ambilIndeksBaru(jenis, jumlah) {
+                if (jumlah <= 0) return 0;
+                var riwayat = bacaRiwayat();
+                var terpakai = riwayat[jenis] || [];
+
+                if (terpakai.length >= jumlah) {
+                    terpakai = [];
+                }
+
+                var belum = [];
+                for (var i = 0; i < jumlah; i++) {
+                    if (terpakai.indexOf(i) < 0) belum.push(i);
+                }
+
+                // Seharusnya selalu ada isinya karena riwayat sudah direset bila penuh,
+                // tapi kalau jumlah soal mengecil di versi baru, ini tetap aman.
+                if (belum.length === 0) return acak(jumlah);
+
+                var pilih = belum[acak(belum.length)];
+
+                terpakai.push(pilih);
+                riwayat[jenis] = terpakai;
+                tulisRiwayat(riwayat);
+
+                return pilih;
+            }
+
+            /** Mengambil sekaligus sejumlah indeks unik untuk satu permainan. */
+            function ambilBanyakBaru(jenis, jumlah, butuh) {
+                var hasil = [];
+                var dipakai = {};
+                var batas = (butuh < jumlah) ? butuh : jumlah;
+                var percobaan = 0;
+
+                while (hasil.length < batas && percobaan < jumlah * 3) {
+                    percobaan++;
+                    var idx = ambilIndeksBaru(jenis, jumlah);
+                    if (!dipakai[idx]) {
+                        dipakai[idx] = true;
+                        hasil.push(idx);
+                    }
+                }
+                return hasil;
+            }
+
+            // ---------------------------------------------------------------- SUARA & GETAR
+            var _ac = null;
+            function audioCtx() {
+                if (_ac) return _ac;
+                try {
+                    var C = window.AudioContext || window.webkitAudioContext;
+                    if (C) _ac = new C();
+                } catch (e) { _ac = null; }
+                return _ac;
+            }
+            function beep(freq, dur, type, vol) {
+                if (!S.suara) return;
+                var ac = audioCtx(); if (!ac) return;
+                try {
+                    if (ac.state === 'suspended') ac.resume();
+                    var o = ac.createOscillator(), g = ac.createGain();
+                    o.type = type || 'sine';
+                    o.frequency.setValueAtTime(freq, ac.currentTime);
+                    g.gain.setValueAtTime(vol || .07, ac.currentTime);
+                    g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + dur);
+                    o.connect(g); g.connect(ac.destination);
+                    o.start(); o.stop(ac.currentTime + dur);
+                } catch (e) { }
+            }
+            function sfx(nama) {
+                if (nama === 'tap') beep(520, .07, 'sine', .05);
+                else if (nama === 'pindah') { beep(700, .09, 'sine', .06); setTimeout(function () { beep(980, .11, 'sine', .06); }, 95); }
+                else if (nama === 'benar') { beep(880, .09, 'sine', .07); setTimeout(function () { beep(1318, .16, 'sine', .07); }, 90); }
+                else if (nama === 'salah') beep(180, .22, 'sawtooth', .06);
+                else if (nama === 'habis') { beep(300, .16, 'square', .06); setTimeout(function () { beep(160, .3, 'square', .06); }, 150); }
+                else if (nama === 'menang') { [523, 659, 784, 1046].forEach(function (f, i) { setTimeout(function () { beep(f, .2, 'sine', .07); }, i * 120); }); }
+            }
+            function vib(pola) {
+                if (!S.getar) return;
+                try { if (navigator.vibrate) navigator.vibrate(pola); } catch (e) { }
+            }
+
+            // ---------------------------------------------------------------- NAVIGASI LAYAR
+            var layarAktif = 'home';
+
+            function tampil(id, judul, sub) {
+                var semua = document.querySelectorAll('.screen');
+                for (var i = 0; i < semua.length; i++) semua[i].classList.remove('active');
+                var t = $('scr-' + id);
+                if (t) t.classList.add('active');
+                layarAktif = id;
+                if (judul !== undefined && judul !== null) $('navTitle').textContent = judul;
+                if (sub !== undefined && sub !== null) $('navSub').textContent = sub;
+                $('btnBack').style.display = (id === 'home' || id === 'setup') ? 'none' : 'grid';
+                window.scrollTo(0, 0);
+            }
+
+            function keMenuUtama() {
+                hentikanSemuaTimer();
+                tutupAturan();
+                tampil('home', 'Nongkrong Arena', 'Pilih permainan buat seru-seruan');
+                $('menu').classList.remove('open');
+                $('btnMenu').setAttribute('aria-expanded', 'false');
+            }
+
+            // ---------------------------------------------------------------- OVERLAY ATURAN
+            // Dibuat sebagai overlay, bukan layar terpisah, supaya membuka aturan di tengah
+            // permainan tidak mematikan timer dan tidak membuat pemain tersangkut.
+            function bukaAturan() {
+                $('ov-aturan').classList.add('open');
+                document.body.classList.add('lock');
+                $('menu').classList.remove('open');
+                $('btnMenu').setAttribute('aria-expanded', 'false');
+            }
+            function tutupAturan() {
+                $('ov-aturan').classList.remove('open');
+                document.body.classList.remove('lock');
+            }
+
+            // ---------------------------------------------------------------- TIMER
+            var timers = { abc: null, dk: null, gb: null, tik: null };
+
+            function hentikanSemuaTimer() {
+                ['abc', 'dk', 'gb', 'tik'].forEach(function (k) {
+                    if (timers[k]) { clearInterval(timers[k]); timers[k] = null; }
+                });
+            }
+
+            /**
+             * Timer generik. onTick(detikSisa, rasioTerpakai), onHabis().
+             */
+            function jalanTimer(kunci, totalDetik, elNum, elBar, elWrap, fmt, onTick, onHabis) {
+                if (timers[kunci]) clearInterval(timers[kunci]);
+                var sisa = totalDetik;
+                function gambar() {
+                    if (elNum) elNum.textContent = fmt ? fmt(sisa) : sisa;
+                    if (elBar) elBar.style.width = Math.max(0, (sisa / totalDetik) * 100) + '%';
+                    if (elWrap) {
+                        elWrap.classList.toggle('warn', sisa <= 10 && sisa > 5);
+                        elWrap.classList.toggle('danger', sisa <= 5);
+                    }
+                    if (onTick) onTick(sisa);
+                }
+                gambar();
+                timers[kunci] = setInterval(function () {
+                    sisa--;
+                    if (sisa <= 0) {
+                        clearInterval(timers[kunci]); timers[kunci] = null;
+                        gambar();
+                        if (onHabis) onHabis();
+                        return;
+                    }
+                    gambar();
+                    if (sisa <= 5) { sfx('tap'); vib(30); }
+                }, 1000);
+            }
+
+            // Terapkan tema tersimpan sebelum layar digambar, supaya tidak ada kedip
+            // warna terang saat pengguna memilih Meja Malam.
+            function pulihkanTema() {
+                var mode = null;
+                try { mode = window.localStorage.getItem(KUNCI_TEMA); } catch (e) { }
+                if (mode !== 'dark' && mode !== 'light') mode = 'dark';
+                document.documentElement.setAttribute('data-theme', mode);
+                var ic = $('icoTheme');
+                if (!ic) return;
+                if (mode === 'light') {
+                    ic.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+                } else {
+                    ic.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>';
+                }
+            }
+
+            // ==========================================================================
+            // BOOTSTRAP — tarik bank konten sekali, lalu semua jalan di memori
+            // ==========================================================================
+            function mulai() {
+                pulihkanTema();
+                ikatPeristiwa();
+                inisialisasiGrup();
+                tampil('home', 'Nongkrong Arena', 'Pilih permainan buat seru-seruan');
+
+                // 1. Cek apakah bank data sudah diinjeksi langsung oleh server doGet (instan 0 ms)
+                try {
+                    var elData = $('serverBankData');
+                    if (elData && elData.textContent && elData.textContent.trim().length > 10) {
+                        var parsing = JSON.parse(elData.textContent.trim());
+                        if (parsing && parsing.impostor && parsing.kategori) {
+                            S.bank = parsing;
+                            isiAturan();
+                            return; // Selesai instan tanpa menunggu network call!
+                        }
+                    }
+                } catch (e) { }
+
+                // 2. Fallback: ambil via google.script.run jika template belum menginjeksi
+                if (typeof google === 'undefined' || !google.script || !google.script.run) {
+                    toast('Bank konten belum siap. Membuka di luar Apps Script?');
+                    return;
+                }
+                google.script.run
+                    .withSuccessHandler(function (bank) {
+                        if (bank) {
+                            S.bank = bank;
+                            isiAturan();
+                        }
+                    })
+                    .withFailureHandler(function (err) {
+                        toast('Gagal memuat bank konten. Muat ulang halaman.');
+                    })
+                    .getBankKonten();
+            }
+
+            function isiAturan() {
+                function isi(id, arr) {
+                    var box = $(id); box.innerHTML = '';
+                    (arr || []).forEach(function (t) {
+                        var li = el('li'); li.textContent = t; box.appendChild(li);
+                    });
+                }
+                isi('rlAbc', S.bank.aturan.abc5);
+                isi('rlImp', S.bank.aturan.impostor);
+                isi('rlGb', S.bank.aturan.tebakgambar);
+            }
+
+            // ==========================================================================
+            // GRUP PEMAIN TERSIMPAN
+            // Disimpan di localStorage perangkat, bukan di backend. Alasannya: daftar nama
+            // bersifat pribadi, dan projek ini memang tidak memakai database. Semua akses
+            // dibungkus try/catch supaya browser yang memblokir penyimpanan tetap bisa main.
+            // ==========================================================================
+            var KUNCI_GRUP = 'nongkrong_grup_v1';
+            var GRUP_MAKS = 12;
+            var grupTersedia = true;
+
+            /** Memastikan penyimpanan lokal benar-benar bisa ditulis, bukan sekadar ada objeknya. */
+            function cekPenyimpanan() {
+                try {
+                    var k = '__uji_nongkrong__';
+                    window.localStorage.setItem(k, '1');
+                    window.localStorage.removeItem(k);
+                    return true;
+                } catch (e) { return false; }
+            }
+
+            /**
+             * Membaca daftar grup. Data yang bentuknya tidak sesuai dianggap tidak ada grup
+             * (lalu dibersihkan), jadi isi penyimpanan yang rusak tidak akan membuat halaman error.
+             */
+            function bacaGrup() {
+                if (!grupTersedia) return [];
+                try {
+                    var mentah = window.localStorage.getItem(KUNCI_GRUP);
+                    if (!mentah) return [];
+                    var data = JSON.parse(mentah);
+                    if (!Array.isArray(data)) throw new Error('bukan larik');
+                    return data.filter(function (g) {
+                        return g && typeof g.nama === 'string' && g.nama.trim().length > 0 && Array.isArray(g.pemain);
+                    }).map(function (g) {
+                        return {
+                            nama: g.nama.trim().slice(0, 24),
+                            pemain: g.pemain.filter(function (n) {
+                                return typeof n === 'string' && n.trim().length > 0;
+                            }).slice(0, 12),
+                            dibuat: Number(g.dibuat) || 0
+                        };
+                    });
+                } catch (e) {
+                    try { window.localStorage.removeItem(KUNCI_GRUP); } catch (e2) { }
+                    return [];
+                }
+            }
+
+            function tulisGrup(daftar) {
+                if (!grupTersedia) return false;
+                try {
+                    window.localStorage.setItem(KUNCI_GRUP, JSON.stringify(daftar));
+                    return true;
+                } catch (e) {
+                    toast('Gagal menyimpan grup. Penyimpanan perangkat penuh atau diblokir.');
+                    return false;
+                }
+            }
+
+            /** Menampilkan / menyembunyikan bagian simpan grup sesuai ketersediaan penyimpanan. */
+            function inisialisasiGrup() {
+                grupTersedia = cekPenyimpanan();
+                $('cardGrupBlok').style.display = grupTersedia ? 'none' : 'block';
+
+                var inp = $('inpNamaGrup');
+                var lbl = inp.previousElementSibling;
+                var row = inp.parentElement;
+                var tampil = grupTersedia ? '' : 'none';
+                $('divSimpanGrup').style.display = tampil;
+                lbl.style.display = tampil;
+                row.style.display = tampil;
+            }
+
+            function gambarGrup() {
+                var daftar = bacaGrup();
+                var wrap = $('grupWrap');
+
+                if (!grupTersedia || daftar.length === 0) {
+                    $('cardGrup').style.display = 'none';
+                    wrap.innerHTML = '';
+                    return;
+                }
+
+                $('cardGrup').style.display = 'block';
+                wrap.innerHTML = '';
+
+                daftar.forEach(function (g, i) {
+                    var c = el('span', 'gchip');
+                    c.setAttribute('tabindex', '0');
+                    c.setAttribute('role', 'button');
+                    c.setAttribute('aria-label', 'Pakai grup ' + g.nama);
+
+                    var txt = el('span', 'gname');
+                    txt.textContent = g.nama;
+                    var sub = el('span', 'gsub');
+                    sub.textContent = g.pemain.length + ' pemain';
+                    txt.appendChild(sub);
+
+                    var del = el('button', 'gdel');
+                    del.type = 'button';
+                    del.textContent = '×';
+                    del.setAttribute('aria-label', 'Hapus grup ' + g.nama);
+
+                    var masuk = function (ev) {
+                        if (ev) ev.stopPropagation();
+                        pakaiGrup(i);
+                    };
+                    c.addEventListener('click', masuk);
+                    c.addEventListener('keydown', function (ev) {
+                        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); masuk(); }
+                    });
+                    del.addEventListener('click', function (ev) {
+                        ev.stopPropagation();
+                        hapusGrup(i);
+                    });
+
+                    c.appendChild(txt); c.appendChild(del);
+                    wrap.appendChild(c);
+                });
+            }
+
+            /** Tombol simpan grup hanya hidup kalau ada pemain yang bisa disimpan. */
+            function sinkronTombolSimpan() {
+                var btn = $('btnSimpanGrup');
+                if (!btn) return;
+                btn.disabled = !grupTersedia || S.pemain.length === 0;
+            }
+
+            function simpanGrup() {
+                if (!grupTersedia) { toast('Penyimpanan lokal diblokir, grup tidak bisa disimpan.'); return; }
+
+                var nama = $('inpNamaGrup').value.replace(/\s+/g, ' ').trim();
+                if (!nama) { toast('Beri nama grupnya dulu.'); $('inpNamaGrup').focus(); return; }
+                if (nama.length > 24) { nama = nama.slice(0, 24); }
+                if (S.pemain.length === 0) { toast('Isi nama pemainnya dulu.'); $('inpNama').focus(); return; }
+
+                var daftar = bacaGrup();
+                var sudahAda = false;
+                for (var i = 0; i < daftar.length; i++) {
+                    if (daftar[i].nama.toLowerCase() === nama.toLowerCase()) { sudahAda = true; break; }
+                }
+                var pos = sudahAda ? i : -1;
+
+                if (!sudahAda && daftar.length >= GRUP_MAKS) {
+                    toast('Maksimal ' + GRUP_MAKS + ' grup. Hapus salah satu dulu.');
+                    return;
+                }
+
+                var isi = S.pemain.map(function (p) { return p.nama; });
+                var catatan = sudahAda ? 'Grup \'' + nama + '\' diperbarui.' : 'Grup \'' + nama + '\' tersimpan.';
+
+                if (sudahAda) daftar[pos] = { nama: nama, pemain: isi, dibuat: Date.now() };
+                else daftar.push({ nama: nama, pemain: isi, dibuat: Date.now() });
+
+                if (!tulisGrup(daftar)) return;
+
+                $('inpNamaGrup').value = '';
+                tutupKonfirmasi();
+                sfx('benar'); vib(50);
+                toast(catatan);
+                gambarGrup();
+            }
+
+            function hapusGrup(i) {
+                if (!grupTersedia) return;
+                var daftar = bacaGrup();
+                var g = daftar[i];
+                if (!g) return;
+                daftar.splice(i, 1);
+                if (!tulisGrup(daftar)) return;
+                // Hindari konfirmasi yang menunjuk grup yang sudah hilang
+                tutupKonfirmasi();
+                sfx('tap');
+                toast('Grup \'' + g.nama + '\' dihapus.');
+                gambarGrup();
+            }
+
+            function tutupKonfirmasi() {
+                var w = $('konfirmWrap');
+                if (w) w.innerHTML = '';
+            }
+
+            /** Memasukkan pemain dari grup. Kalau daftar sudah ada isinya, tanya dulu. */
+            function pakaiGrup(i) {
+                var daftar = bacaGrup();
+                var g = daftar[i];
+                if (!g) { toast('Grup ini sudah tidak ada.'); gambarGrup(); return; }
+
+                if (S.pemain.length === 0) {
+                    masukkanPemainGrup(g);
+                    return;
+                }
+
+                // Konfirmasi di dalam halaman, bukan dialog bawaan browser (sering diblokir iframe).
+                var w = $('konfirmWrap');
+                w.innerHTML = '';
+                var box = el('div', 'konfirm');
+                var p = el('p');
+                p.textContent = 'Ganti ' + S.pemain.length + ' pemain yang sekarang dengan grup \'' + g.nama + '\'?';
+                var ya = el('button', 'ya'); ya.type = 'button'; ya.textContent = 'Ya, ganti';
+                var batal = el('button'); batal.type = 'button'; batal.textContent = 'Batal';
+                ya.addEventListener('click', function () { sfx('tap'); tutupKonfirmasi(); masukkanPemainGrup(g); });
+                batal.addEventListener('click', function () { sfx('tap'); tutupKonfirmasi(); });
+                box.appendChild(p); box.appendChild(ya); box.appendChild(batal);
+                w.appendChild(box);
+            }
+
+            function masukkanPemainGrup(g) {
+                var masuk = 0, lewat = 0;
+                S.pemain = [];
+
+                g.pemain.forEach(function (nama) {
+                    var maks = (setupKontek === 'impostor') ? 12 : 8;
+                    if (S.pemain.length >= maks) { lewat++; return; }
+                    var bentrok = false;
+                    for (var i = 0; i < S.pemain.length; i++) {
+                        if (S.pemain[i].nama.toLowerCase() === nama.toLowerCase()) { bentrok = true; break; }
+                    }
+                    if (bentrok) { lewat++; return; }
+                    S.pemain.push({ nama: nama, skor: 0, foto: null });
+                    masuk++;
+                });
+
+                sfx('pindah'); vib([40, 60, 40]);
+                gambarChips();
+
+                var pesan = 'Grup \'' + g.nama + '\': ' + masuk + ' pemain dimasukkan.';
+                if (lewat > 0) pesan += ' ' + lewat + ' nama dilewati karena sudah ada atau melebihi batas.';
+                toast(pesan);
+            }
+
+            // ==========================================================================
+            // SETUP PEMAIN
+            // ==========================================================================
+            var setupKontek = '';
+
+            function bukaSetup(game) {
+                S.game = game;
+                if (game === 'abc5') {
+                    setupKontek = 'abc5';
+                    $('setupTitle').textContent = 'Siapa saja yang main?';
+                    $('setupLead').textContent = 'Butuh 2 sampai 8 pemain. Tulis nama satu per satu.';
+                    $('cardRonde').style.display = 'block';
+                    $('cardImpostor').style.display = 'none';
+                } else if (game === 'ulartangga') {
+                    setupKontek = 'ulartangga';
+                    $('setupTitle').textContent = 'Siap menaklukkan papan?';
+                    $('setupLead').textContent = '2–8 pemain. Ular dan tangga baru setiap permainan.';
+                    $('cardRonde').style.display = 'none';
+                    $('cardImpostor').style.display = 'none';
+                } else if (game === 'impostor') {
+                    setupKontek = 'impostor';
+                    $('setupTitle').textContent = 'Kumpulkan pemainnya';
+                    $('setupLead').textContent = 'Impostor butuh 4 sampai 12 orang biar seru. Permainan berjalan sampai salah satu pihak menang.';
+                    // Jumlah ronde tidak relevan di sistem gugur, jadi diganti pilihan jumlah impostor.
+                    $('cardRonde').style.display = 'none';
+                    $('cardImpostor').style.display = 'block';
+                } else {
+                    setupKontek = 'tebakgambar';
+                    $('setupTitle').textContent = 'Siapa yang ikut menebak?';
+                    $('setupLead').textContent = 'Cukup 1 orang saja sudah bisa, tapi lebih ramai lebih baik.';
+                    $('cardRonde').style.display = 'none';
+                    $('cardImpostor').style.display = 'none';
+                }
+
+                S.pemain = [];
+                S.rondeTotal = 10;
+                sinkronSegRonde();
+                sinkronSegImpostor();
+                gambarChips();
+                gambarGrup();
+                tutupKonfirmasi();
+                $('inpNama').value = '';
+                $('inpNamaGrup').value = '';
+                tampil('setup', 'Persiapan', 'Atur pemain dan ronde', true);
+                setTimeout(function () { $('inpNama').focus(); }, 260);
+            }
+
+            function sinkronSegRonde() {
+                var btns = $('segRonde').querySelectorAll('button');
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle('on', Number(btns[i].getAttribute('data-v')) === S.rondeTotal);
+                }
+            }
+
+            function tambahPemain() {
+                var inp = $('inpNama');
+                var nama = inp.value.replace(/\s+/g, ' ').trim();
+                if (!nama) { toast('Tulis namanya dulu.'); inp.focus(); return; }
+
+                var maks = (setupKontek === 'impostor') ? 12 : 8;
+                if (S.pemain.length >= maks) { toast('Maksimal ' + maks + ' pemain untuk game ini.'); return; }
+
+                var ada = false;
+                for (var i = 0; i < S.pemain.length; i++) {
+                    if (S.pemain[i].nama.toLowerCase() === nama.toLowerCase()) { ada = true; break; }
+                }
+                if (ada) { toast('Nama ' + nama + ' sudah ada di daftar.'); inp.value = ''; return; }
+
+                S.pemain.push({ nama: nama, skor: 0, foto: null });
+                inp.value = '';
+                inp.focus();
+                sfx('tap');
+                gambarChips();
+            }
+
+            function hapusPemain(i) { S.pemain.splice(i, 1); sfx('tap'); gambarChips(); }
+
+            function gambarChips() {
+                var wrap = $('chipsWrap'); wrap.innerHTML = '';
+                if (S.pemain.length === 0) {
+                    var p = el('p'); p.style.cssText = 'margin:0;font-size:12.5px;color:var(--muted);font-weight:500';
+                    p.textContent = 'Belum ada pemain.';
+                    wrap.appendChild(p);
+                } else {
+                    var box = el('div', 'chips');
+                    S.pemain.forEach(function (pl, i) {
+                        var c = el('span', 'chip');
+                        if (pl.foto) {
+                            var img = el('img', 'chip-av'); img.src = pl.foto; img.alt = pl.nama;
+                            c.appendChild(img);
+                        } else {
+                            var avBtn = el('label', 'chip-av-btn'); avBtn.title = 'Tambah foto';
+                            avBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+                            var finp = el('input'); finp.type = 'file'; finp.accept = 'image/*'; finp.capture = 'user'; finp.style.cssText = 'display:none';
+                            finp.addEventListener('change', (function (idx) { return function (ev) { var f = ev.target.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { S.pemain[idx].foto = rd.result; simpanFotoDB(S.pemain[idx].nama, rd.result); gambarChips(); }; rd.readAsDataURL(f); }; })(i));
+                            avBtn.appendChild(finp); c.appendChild(avBtn);
+                        }
+                        var s = el('span'); s.textContent = pl.nama;
+                        var b = el('button'); b.type = 'button'; b.textContent = '×'; b.setAttribute('aria-label', 'Hapus ' + pl.nama);
+                        b.addEventListener('click', (function (idx) { return function () { hapusPemain(idx); }; })(i));
+                        c.appendChild(s); c.appendChild(b);
+                        box.appendChild(c);
+                    });
+                    wrap.appendChild(box);
+                }
+
+                var min = (setupKontek === 'impostor') ? 4 : (setupKontek === 'abc5' || setupKontek === 'ulartangga' ? 2 : 1);
+                var sisa = min - S.pemain.length;
+                var mulai = $('btnMulai');
+                var hint = $('setupHint');
+
+                if (sisa > 0) {
+                    mulai.disabled = true;
+                    hint.textContent = 'Butuh minimal ' + min + ' pemain. Tambah ' + sisa + ' orang lagi.';
+                    hint.style.color = 'var(--warn)';
+                } else {
+                    mulai.disabled = false;
+                    hint.textContent = S.pemain.length + ' pemain siap. Urutan giliran: ' + S.pemain.map(function (p) { return p.nama; }).join(' → ');
+                    hint.style.color = 'var(--muted)';
+                }
+
+                sinkronTombolSimpan();
+                sinkronSegImpostor();
+            }
+
+            // ==========================================================================
+            // GAME 1 — ABC 5 DASAR
+            // ==========================================================================
+            var ABC_WAKTU = 30;
+
+            function mulaiAbc() {
+                S.pemain.forEach(function (p) { p.skor = 0; });
+                S.hurufTerpakaiAbc = [];
+                S.kategoriTerpakaiAbc = [];
+                S.abc = { ronde: 1, kategori: '', huruf: '', checked: {} };
+                soalAbcBaru();
+            }
+
+            /**
+             * Menyiapkan ronde baru: memunculkan Kategori di tengah meja.
+             * Huruf diacak saat tombol "Acak Huruf & Mulai Berebutan" ditekan.
+             */
+            function soalAbcBaru() {
+                var semuaKat = S.bank.kategori;
+                if (!S.kategoriTerpakaiAbc) S.kategoriTerpakaiAbc = [];
+
+                // Cari kategori yang belum terpakai di sesi ini
+                var katBelum = semuaKat.filter(function (k) { return S.kategoriTerpakaiAbc.indexOf(k) < 0; });
+                if (katBelum.length === 0) {
+                    S.kategoriTerpakaiAbc = [];
+                    katBelum = semuaKat.slice();
+                }
+                var katPilihan = katBelum[acak(katBelum.length)];
+                S.kategoriTerpakaiAbc.push(katPilihan);
+
+                S.abc.kategori = katPilihan;
+                S.abc.huruf = '';
+                S.abc.checked = {};
+
+                bukaLayarAbc();
+            }
+
+            function bukaLayarAbc() {
+                hentikanSemuaTimer();
+                var a = S.abc;
+
+                $('abcKat').textContent = a.kategori;
+                $('abcHuruf').textContent = '?';
+                $('abcHuruf2').textContent = '-';
+                $('abcKatLbl').textContent = 'Ronde ' + a.ronde + ' dari ' + S.rondeTotal;
+
+                // Sembunyikan checklist, tampilkan tombol acak huruf
+                $('abcAcakWrap').style.display = 'block';
+                $('abcMainWrap').style.display = 'none';
+
+                // Timer reset ke 30 detik
+                $('abcNum').textContent = ABC_WAKTU;
+                $('abcBar').style.width = '100%';
+                var wrap = $('abcTimer');
+                wrap.classList.remove('warn', 'danger');
+
+                sfx('pindah');
+                vib([40, 60, 40]);
+                tampil('abc', 'ABC 5 Dasar', 'Ronde ' + a.ronde + ' dari ' + S.rondeTotal + ' · Adu Cepat di Meja', true);
+            }
+
+            /**
+             * Dipanggil saat tombol "Acak Huruf & Mulai Berebutan" ditekan:
+             * Memilih huruf acak yang tidak berulang dalam satu sesi DAN tidak berulang
+             * untuk kategori yang sama (tersimpan di riwayat lokal), lalu menyalakan timer.
+             */
+            function acakHurufAbc() {
+                var semuaHrf = S.bank.huruf;
+                var a = S.abc;
+                if (!S.hurufTerpakaiAbc) S.hurufTerpakaiAbc = [];
+
+                var riwayat = bacaRiwayat();
+                var kunciKat = 'abc_kat_' + a.kategori;
+                var terpakaiKat = Array.isArray(riwayat[kunciKat]) ? riwayat[kunciKat] : [];
+
+                // 1. Prioritas utama: belum dipakai di sesi ini DAN belum pernah dipakai di kategori ini
+                var kandidat = semuaHrf.filter(function (h) {
+                    return S.hurufTerpakaiAbc.indexOf(h) < 0 && terpakaiKat.indexOf(h) < 0;
+                });
+
+                // 2. Jika semua huruf untuk kategori ini sudah pernah dipakai, reset riwayat kategori ini
+                if (kandidat.length === 0) {
+                    terpakaiKat = [];
+                    kandidat = semuaHrf.filter(function (h) {
+                        return S.hurufTerpakaiAbc.indexOf(h) < 0;
+                    });
+                }
+
+                // 3. Jika semua huruf di sesi ini sudah terpakai (jaga-jaga), reset daftar sesi
+                if (kandidat.length === 0) {
+                    S.hurufTerpakaiAbc = [];
+                    kandidat = semuaHrf.slice();
+                }
+
+                var hurufPilihan = kandidat[acak(kandidat.length)];
+                S.hurufTerpakaiAbc.push(hurufPilihan);
+                if (terpakaiKat.indexOf(hurufPilihan) < 0) terpakaiKat.push(hurufPilihan);
+                riwayat[kunciKat] = terpakaiKat;
+                tulisRiwayat(riwayat);
+
+                a.huruf = hurufPilihan;
+                a.checked = {};
+
+                // Animasi 5 detik: huruf berputar acak lalu berhenti di huruf terpilih
+                var hrfEl = $('abcHuruf');
+                var btnAcak = $('btnAcakHuruf');
+                btnAcak.disabled = true;
+                hrfEl.classList.remove('reveal');
+                hrfEl.classList.add('spin');
+
+                var langkah = 0;
+                var totalLangkah = 35; // ~5 detik (mulai cepat, makin lambat)
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+                function putarBerikutnya() {
+                    if (layarAktif !== 'abc') { selesaiAnimasi(); return; }
+                    langkah++;
+                    if (langkah < totalLangkah) {
+                        // Huruf acak (bukan pilihan final)
+                        hrfEl.textContent = semuaHrf[acak(semuaHrf.length)];
+                        sfx('tap');
+                        // Makin lambat: 80ms → 280ms
+                        var delay = reduced ? 0 : Math.floor(80 + (langkah / totalLangkah) * 200);
+                        setTimeout(putarBerikutnya, delay);
+                    } else {
+                        selesaiAnimasi();
+                    }
+                }
+
+                function selesaiAnimasi() {
+                    hrfEl.classList.remove('spin');
+                    hrfEl.textContent = a.huruf;
+                    hrfEl.classList.add('reveal');
+                    $('abcHuruf2').textContent = a.huruf;
+
+                    // Render checklist pemain
+                    gambarChecklistAbc();
+
+                    $('abcAcakWrap').style.display = 'none';
+                    $('abcMainWrap').style.display = 'block';
+                    btnAcak.disabled = false;
+
+                    sfx('benar');
+                    vib([60, 80]);
+
+                    // Mulai timer ronde
+                    var wrap = $('abcTimer');
+                    wrap.classList.remove('warn', 'danger');
+                    jalanTimer('abc', ABC_WAKTU, $('abcNum'), $('abcBar'), wrap, null, null, function () {
+                        sfx('habis');
+                        vib([120, 80, 120]);
+                        toast('Waktu habis! Selesaikan centang pemain lalu lanjut ronde.');
+                    });
+                }
+
+                if (reduced) {
+                    selesaiAnimasi();
+                } else {
+                    putarBerikutnya();
+                }
+            }
+
+            function gambarChecklistAbc() {
+                var box = $('abcChecklist');
+                box.innerHTML = '';
+                var a = S.abc;
+
+                S.pemain.forEach(function (p, idx) {
+                    var row = el('div', 'p-row' + (a.checked[idx] ? ' ok' : ''));
+                    var info = el('div', 'p-info');
+                    var nm = el('span', 'p-nm'); nm.textContent = p.nama;
+                    var sk = el('span', 'p-skor'); sk.textContent = 'Skor total: ' + p.skor;
+                    info.appendChild(nm); info.appendChild(sk);
+
+                    var badge = el('span', 'p-badge');
+                    badge.innerHTML = a.checked[idx]
+                        ? '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Berhasil (+1)'
+                        : 'Gagal / Terakhir (0)';
+
+                    row.appendChild(info);
+                    row.appendChild(badge);
+
+                    row.addEventListener('click', function () {
+                        a.checked[idx] = !a.checked[idx];
+                        if (a.checked[idx]) sfx('benar'); else sfx('tap');
+                        gambarChecklistAbc();
+                    });
+
+                    box.appendChild(row);
+                });
+            }
+
+            function lanjutRondeAbc() {
+                hentikanSemuaTimer();
+                var a = S.abc;
+
+                // Tambahkan 1 poin ke semua pemain yang dicentang
+                S.pemain.forEach(function (p, idx) {
+                    if (a.checked[idx]) {
+                        p.skor += 1;
+                    }
+                });
+
+                sfx('tap');
+                a.ronde++;
+                if (a.ronde > S.rondeTotal) {
+                    tampilkanHasil('ABC 5 Dasar Selesai!', 'Total ' + S.rondeTotal + ' ronde telah dimainkan.');
+                    return;
+                }
+                soalAbcBaru();
+            }
+
+            // ==========================================================================
+            // GAME 2 — IMPOSTOR
+            // ==========================================================================
+            var IMP_DISKUSI = 180;
+
+            /**
+             * Batas jumlah impostor. Kalau jumlah impostor sama banyak dengan warga sejak awal,
+             * permainan selesai sebelum dimulai. Karena itu batasnya separuh dari sisa pemain.
+             */
+            function hitungImpostorMaks(jumlahPemain) {
+                var m = Math.floor((jumlahPemain - 1) / 2);
+                if (m < 1) m = 1;
+                if (m > 3) m = 3;
+                return m;
+            }
+
+            function sinkronSegImpostor() {
+                var wrap = $('segImpostor');
+                var n = S.pemain.length;
+                var maks = hitungImpostorMaks(n);
+
+                if (!S.jumlahImpostor || S.jumlahImpostor < 1) S.jumlahImpostor = 1;
+                if (S.jumlahImpostor > maks) S.jumlahImpostor = maks;
+
+                wrap.innerHTML = '';
+                for (var i = 1; i <= maks; i++) {
+                    var b = el('button');
+                    b.type = 'button';
+                    b.setAttribute('data-v', i);
+                    b.textContent = i + ' orang';
+                    b.addEventListener('click', (function (v) {
+                        return function () {
+                            S.jumlahImpostor = v; sinkronSegImpostor(); sfx('tap');
+                        };
+                    })(i));
+                    wrap.appendChild(b);
+                }
+
+                var btns = wrap.querySelectorAll('button');
+                for (var k = 0; k < btns.length; k++) {
+                    btns[k].classList.toggle('on', Number(btns[k].getAttribute('data-v')) === S.jumlahImpostor);
+                }
+
+                $('impOpsiHint').textContent = (maks === 1)
+                    ? 'Dengan ' + n + ' pemain, hanya bisa 1 impostor. Tambah pemain kalau mau lebih dari satu.'
+                    : 'Bisa pilih 1 sampai ' + maks + ' impostor. Makin banyak impostor, makin sulit bagi warga.';
+            }
+
+            function mulaiImpostor() {
+                S.pemain.forEach(function (p) { p.skor = 0; });
+
+                var n = S.pemain.length;
+                var maks = hitungImpostorMaks(n);
+                var jml = S.jumlahImpostor || 1;
+                if (jml > maks) jml = maks;
+                if (jml < 1) jml = 1;
+
+                var hidup = [];
+                for (var i = 0; i < n; i++) hidup.push(true);
+
+                // Peran impostor ditentukan acak, tidak ada yang tahu sebelum dibuka
+                var kandidat = kocok(S.pemain.map(function (p, idx) { return idx; }));
+                var impostorSet = {};
+                for (var j = 0; j < jml; j++) impostorSet[kandidat[j]] = true;
+
+                // Kata diambil dari daftar yang belum pernah dipakai di sesi-sesi sebelumnya
+                var pas = S.bank.impostor[ambilIndeksBaru('impostor', S.bank.impostor.length)];
+                var kataA, kataB;
+                if (Math.random() < .5) { kataA = pas[0]; kataB = pas[1]; }
+                else { kataA = pas[1]; kataB = pas[0]; }
+
+                S.imp = {
+                    putaran: 1,
+                    hidup: hidup,
+                    impostorSet: impostorSet,
+                    kataA: kataA,
+                    kataB: kataB,
+                    giliran: 0,
+                    sudahLihat: hidup.map(function () { return false; }),
+                    urutanBicara: [],
+                    voteIdx: -1,
+                    terbuka: false,
+                    selesai: false,
+                    pemenang: null
+                };
+                layarHandoff();
+            }
+
+            function jumlahImpostorHidup() {
+                var im = S.imp, n = 0, i;
+                for (i = 0; i < S.pemain.length; i++) { if (im.hidup[i] && im.impostorSet[i]) n++; }
+                return n;
+            }
+
+            function jumlahWargaHidup() {
+                var im = S.imp, n = 0, i;
+                for (i = 0; i < S.pemain.length; i++) { if (im.hidup[i] && !im.impostorSet[i]) n++; }
+                return n;
+            }
+
+            /** Mengembalikan 'warga', 'impostor', atau null bila permainan masih berjalan. */
+            function cekPemenangImpostor() {
+                var imp = jumlahImpostorHidup();
+                var war = jumlahWargaHidup();
+                if (imp === 0) return 'warga';
+                if (imp >= war) return 'impostor';
+                return null;
+            }
+
+            function layarHandoff() {
+                var im = S.imp;
+
+                // Lewati pemain yang sudah gugur (jaga-jaga, biasanya tidak terjadi di awal)
+                while (im.giliran < S.pemain.length && !im.hidup[im.giliran]) im.giliran++;
+                if (im.giliran >= S.pemain.length) { layarDiskusi(); return; }
+
+                var pl = S.pemain[im.giliran];
+                $('hoNama').textContent = pl.nama;
+
+                $('hoKata').textContent = im.impostorSet[im.giliran] ? im.kataB : im.kataA;
+                $('hoKata').style.filter = '';
+                $('revealBox').classList.remove('show');
+                $('btnHoLanjut').disabled = true;
+
+                // Titik indikator urutan
+                var dots = $('hoDots'); dots.innerHTML = '';
+                S.pemain.forEach(function (p, i) {
+                    var d = el('i');
+                    if (im.sudahLihat[i]) d.className = 'done';
+                    if (i === im.giliran) d.className = 'now';
+                    dots.appendChild(d);
+                });
+
+                sfx('pindah');
+                vib([40, 60, 40]);
+                tampil('handoff', 'Impostor', 'Lihat kata rahasia bergiliran', true);
+            }
+
+            function bukaKata() {
+                $('revealBox').classList.add('show');
+                var im = S.imp;
+                if (!im.terbuka) { im.terbuka = true; sfx('tap'); vib(35); }
+            }
+            function tutupKata() {
+                $('revealBox').classList.remove('show');
+                var im = S.imp;
+                im.terbuka = false;
+                $('btnHoLanjut').disabled = false;
+            }
+
+            function operImpostor() {
+                var im = S.imp;
+                im.sudahLihat[im.giliran] = true;
+                im.giliran++;
+                while (im.giliran < S.pemain.length && !im.hidup[im.giliran]) im.giliran++;
+                if (im.giliran < S.pemain.length) { layarHandoff(); return; }
+                // semua sudah lihat -> mulai putaran diskusi
+                layarDiskusi();
+            }
+
+            /** Mengacak siapa yang bicara lebih dulu. Dipanggil ulang setiap putaran. */
+            function acakUrutanBicara() {
+                var im = S.imp;
+                var hidupIdx = [];
+                for (var i = 0; i < S.pemain.length; i++) { if (im.hidup[i]) hidupIdx.push(i); }
+                im.urutanBicara = kocok(hidupIdx);
+            }
+
+            function gambarUrutanBicara() {
+                var im = S.imp;
+                var wrap = $('urutanWrap');
+                wrap.innerHTML = '';
+
+                im.urutanBicara.forEach(function (idx, pos) {
+                    var row = el('div', 'pick');
+                    row.style.cursor = 'default';
+                    row.style.marginBottom = '7px';
+                    var no = el('span', 'av'); no.textContent = (pos + 1);
+                    var nm = el('span', 'pn'); nm.textContent = S.pemain[idx].nama;
+                    row.appendChild(no); row.appendChild(nm);
+                    wrap.appendChild(row);
+                });
+
+                var gugur = [];
+                S.pemain.forEach(function (p, i) { if (!im.hidup[i]) gugur.push(p.nama); });
+
+                var hint = 'Urutan diacak ulang setiap putaran. Sebutkan ciri katamu urut dari nomor 1.';
+                if (gugur.length > 0) hint += ' Yang sudah gugur dan tidak ikut bicara: ' + gugur.join(', ') + '.';
+                $('urutanHint').textContent = hint;
+            }
+
+            function layarDiskusi() {
+                var im = S.imp;
+                acakUrutanBicara();
+                gambarUrutanBicara();
+
+                var wrap = $('dkTimer'); wrap.classList.remove('warn', 'danger');
+                tampil('diskusi', 'Putaran ' + im.putaran, 'Saling menyelidiki, cari yang mencurigakan', true);
+                jalanTimer('dk', IMP_DISKUSI, $('dkNum'), $('dkBar'), wrap, formatMenit, null, function () {
+                    sfx('habis'); vib([120, 80, 120]);
+                    toast('Waktu diskusi habis. Saatnya voting.');
+                    layarVote();
+                });
+            }
+
+            function formatMenit(s) {
+                var m = Math.floor(s / 60), d = s % 60;
+                return m + ':' + (d < 10 ? '0' : '') + d;
+            }
+
+            function layarVote() {
+                hentikanSemuaTimer();
+                var im = S.imp;
+                var list = $('voteList'); list.innerHTML = '';
+
+                S.pemain.forEach(function (p, i) {
+                    var hidup = im.hidup[i];
+                    var b = el('button', 'pick'); b.type = 'button';
+                    b.setAttribute('data-i', i);
+                    var av = el('span', 'av'); av.textContent = inisial(p.nama);
+                    var nm = el('span', 'pn'); nm.textContent = p.nama;
+                    b.appendChild(av); b.appendChild(nm);
+
+                    if (!hidup) {
+                        // Pemain yang sudah gugur tidak bisa dipilih
+                        b.disabled = true;
+                        b.style.opacity = '.45';
+                        b.style.cursor = 'not-allowed';
+                        var tag = el('span');
+                        tag.textContent = 'gugur';
+                        tag.style.cssText = 'font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)';
+                        b.appendChild(tag);
+                    } else {
+                        var ic = el('span');
+                        ic.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>';
+                        b.appendChild(ic);
+                        b.addEventListener('click', (function (idx) { return function () { pilihVote(idx); }; })(i));
+                    }
+                    list.appendChild(b);
+                });
+
+                $('btnVote').disabled = true;
+                im.voteIdx = -1;
+                tampil('vote', 'Voting', 'Putaran ' + im.putaran + ' — pilih satu orang', true);
+            }
+
+            function pilihVote(i) {
+                var im = S.imp;
+                if (!im.hidup[i]) return;
+                im.voteIdx = i;
+                sfx('tap'); vib(40);
+
+                // Penanda dipasang lewat data-i, bukan urutan elemen, karena pemain yang
+                // sudah gugur tetap tampil di daftar sehingga urutannya tidak sejajar lagi.
+                var items = $('voteList').querySelectorAll('.pick');
+                for (var k = 0; k < items.length; k++) {
+                    var idx = Number(items[k].getAttribute('data-i'));
+                    var on = (idx === i);
+                    items[k].style.borderColor = on ? 'var(--brand)' : '';
+                    items[k].style.background = on ? 'var(--bg-soft)' : '';
+                }
+                $('btnVote').disabled = false;
+            }
+
+            function bukaHasilVoting() {
+                var im = S.imp;
+                if (im.voteIdx < 0 || !im.hidup[im.voteIdx]) { toast('Pilih satu nama dulu.'); return; }
+
+                var idxGugur = im.voteIdx;
+                var namaGugur = S.pemain[idxGugur].nama;
+                var diaImpostor = !!im.impostorSet[idxGugur];
+
+                // Satu orang gugur. Identitasnya langsung dibuka supaya warga bisa menyusun strategi.
+                im.hidup[idxGugur] = false;
+                im.voteIdx = -1;
+
+                var pemenang = cekPemenangImpostor();
+                if (pemenang) { im.selesai = true; im.pemenang = pemenang; }
+
+                var box = $('impResult');
+                box.className = diaImpostor ? 'result-box win' : 'result-box lose';
+                $('irIcon').innerHTML = diaImpostor ? '&#127942;' : '&#128123;';
+                $('irTitle').textContent = namaGugur + ' gugur';
+                $('irDesc').textContent = diaImpostor
+                    ? 'Dia benar-benar impostor. Warga berhasil membongkar satu penyusup.'
+                    : 'Ternyata dia pemain biasa, bukan impostor. Satu warga salah dihukum.';
+
+                if (diaImpostor) { sfx('benar'); vib([60, 60, 60]); }
+                else { sfx('salah'); vib([140, 80, 140]); }
+
+                // Status seluruh pemain
+                var st = $('irStatus'); st.innerHTML = '';
+                S.pemain.forEach(function (p, i) {
+                    var row = el('div', 'pick');
+                    row.style.cursor = 'default';
+                    row.style.marginBottom = '7px';
+                    if (!im.hidup[i]) row.style.opacity = '.55';
+
+                    var av = el('span', 'av'); av.textContent = inisial(p.nama);
+                    var nm = el('span', 'pn'); nm.textContent = p.nama;
+                    var tag = el('span');
+                    var teks, warna;
+
+                    if (i === idxGugur) { teks = diaImpostor ? 'gugur — impostor' : 'gugur — warga'; warna = 'var(--bad)'; }
+                    else if (!im.hidup[i]) { teks = 'sudah gugur'; warna = 'var(--muted)'; }
+                    else if (im.selesai) { teks = im.impostorSet[i] ? 'impostor' : 'warga'; warna = im.impostorSet[i] ? 'var(--bad)' : 'var(--good)'; }
+                    else { teks = 'masih main'; warna = 'var(--good)'; }
+
+                    tag.textContent = teks;
+                    tag.style.cssText = 'font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:' + warna;
+                    row.appendChild(av); row.appendChild(nm); row.appendChild(tag);
+                    st.appendChild(row);
+                });
+
+                // Kata rahasia HANYA ditampilkan jika permainan sudah benar-benar selesai.
+                // Jika masih lanjut ke putaran berikutnya, kata tetap dirahasiakan agar tidak bocor.
+                var cardKata = $('cardKataRahasia');
+                if (im.selesai) {
+                    cardKata.style.display = 'block';
+                    $('irKataA').textContent = im.kataA;
+                    $('irKataB').textContent = im.kataB;
+                    var namaImpostor = [];
+                    S.pemain.forEach(function (p, i) { if (im.impostorSet[i]) namaImpostor.push(p.nama); });
+                    $('irImpNama').textContent = namaImpostor.join(', ');
+                } else {
+                    cardKata.style.display = 'none';
+                }
+
+                var btn = $('btnImpLagi');
+                if (im.selesai) {
+                    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Lihat Papan Skor';
+                } else {
+                    btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 5v5h5"/><path d="M20 19v-5h-5"/><path d="M4 10a8 8 0 0 1 13-4M20 14a8 8 0 0 1-13 4"/></svg>Putaran Berikutnya';
+                }
+
+                tampil('impReveal', 'Hasil Voting', 'Putaran ' + im.putaran, true);
+            }
+
+            function lanjutImpostor() {
+                var im = S.imp;
+
+                if (im.selesai) {
+                    // Poin diberikan berdasarkan tim yang menang, bukan per pemain.
+                    if (im.pemenang === 'warga') {
+                        S.pemain.forEach(function (p, i) { if (!im.impostorSet[i]) p.skor += 20; });
+                        tampilkanHasil('Warga menang!', 'Semua impostor berhasil dibongkar.');
+                    } else {
+                        S.pemain.forEach(function (p, i) { if (im.impostorSet[i]) p.skor += 30; });
+                        tampilkanHasil('Impostor menang!', 'Jumlah impostor sudah menyamai warga.');
+                    }
+                    return;
+                }
+
+                // Putaran berikutnya. Urutan bicara akan diacak ulang di layarDiskusi.
+                im.putaran++;
+                layarDiskusi();
+            }
+
+            // ==========================================================================
+            // GAME 3 — TEBAK GAMBAR
+            // ==========================================================================
+            var GB_WAKTU = 30;
+
+            function mulaiGambar() {
+                S.pemain.forEach(function (p) { p.skor = 0; });
+
+                var semua = S.bank.tebak;
+                var jumlah = Math.min(10, semua.length);
+
+                // Ambil gambar yang belum pernah dipakai di sesi-sesi sebelumnya.
+                var indeks = ambilBanyakBaru('tebak', semua.length, jumlah);
+                var soal = indeks.map(function (i) { return semua[i]; });
+
+                if (soal.length < jumlah) {
+                    kocok(semua).forEach(function (g) {
+                        if (soal.length < jumlah && soal.indexOf(g) < 0) soal.push(g);
+                    });
+                }
+
+                S.gb = { urut: soal, idx: 0, total: soal.length, checked: {}, kunciDibuka: false };
+                soalGambarBaru();
+            }
+
+            function gambarSoal(soal) {
+                var box = $('gbFigure');
+                box.innerHTML = '';
+                if (soal && soal.svg) {
+                    box.innerHTML = soal.svg;
+                    return;
+                }
+                if (soal && soal.gambar) {
+                    var img = el('img');
+                    img.src = soal.gambar;
+                    img.alt = 'Tebak gambar';
+                    img.onerror = function () {
+                        box.innerHTML = '<div class="fallback"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><p>' + esc(soal.petunjuk || 'Petunjuk tidak tersedia.') + '</p></div>';
+                    };
+                    box.appendChild(img);
+                    return;
+                }
+                box.innerHTML = '<div class="fallback"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><p>' + esc((soal && soal.petunjuk) || 'Tebak gambar ronde ini!') + '</p></div>';
+            }
+
+            function soalGambarBaru() {
+                var g = S.gb;
+                g.idx++;
+                if (g.idx > g.total) {
+                    tampilkanHasil('Tebak Gambar Selesai!', 'Semua ' + g.total + ' gambar sudah dimainkan.');
+                    return;
+                }
+                g.checked = {};
+                g.kunciDibuka = false;
+
+                $('gbRonde').textContent = g.idx;
+                $('gbTotal').textContent = g.total;
+                $('gbAnsWrap').style.display = 'none';
+                $('btnGbBukaKunci').style.display = 'inline-flex';
+
+                var soal = g.urut[g.idx - 1];
+                $('gbKunciTxt').textContent = soal.jawaban.toUpperCase();
+
+                gambarSoal(soal);
+                gambarChecklistGambar();
+
+                var wrap = $('gbTimer'); wrap.classList.remove('warn', 'danger');
+                jalanTimer('gb', GB_WAKTU, $('gbNum'), $('gbBar'), wrap, null, null, function () {
+                    sfx('habis'); vib([120, 80, 120]);
+                    toast('Waktu habis! Buka kunci jawaban dan centang pemain yang berhasil.');
+                });
+
+                tampil('gambar', 'Tebak Gambar', 'Ronde ' + g.idx + ' dari ' + g.total + ' · Adu Cepat di Meja', true);
+            }
+
+            function bukaKunciJawabanGambar() {
+                var g = S.gb;
+                g.kunciDibuka = true;
+                $('gbAnsWrap').style.display = 'block';
+                $('btnGbBukaKunci').style.display = 'none';
+                sfx('benar');
+                vib(60);
+            }
+
+            function gambarChecklistGambar() {
+                var box = $('gbChecklist');
+                box.innerHTML = '';
+                var g = S.gb;
+
+                S.pemain.forEach(function (p, idx) {
+                    var row = el('div', 'p-row' + (g.checked[idx] ? ' ok' : ''));
+                    var info = el('div', 'p-info');
+                    var nm = el('span', 'p-nm'); nm.textContent = p.nama;
+                    var sk = el('span', 'p-skor'); sk.textContent = 'Skor total: ' + p.skor;
+                    info.appendChild(nm); info.appendChild(sk);
+
+                    var badge = el('span', 'p-badge');
+                    badge.innerHTML = g.checked[idx]
+                        ? '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> Berhasil (+1)'
+                        : 'Gagal / Terakhir (0)';
+
+                    row.appendChild(info);
+                    row.appendChild(badge);
+
+                    row.addEventListener('click', function () {
+                        g.checked[idx] = !g.checked[idx];
+                        if (g.checked[idx]) sfx('benar'); else sfx('tap');
+                        gambarChecklistGambar();
+                    });
+
+                    box.appendChild(row);
+                });
+            }
+
+            function lanjutRondeGambar() {
+                hentikanSemuaTimer();
+                var g = S.gb;
+
+                // Tambahkan 1 poin ke pemain yang berhasil menebak sebelum orang terakhir
+                S.pemain.forEach(function (p, idx) {
+                    if (g.checked[idx]) {
+                        p.skor += 1;
+                    }
+                });
+
+                sfx('tap');
+                soalGambarBaru();
+            }
+
+            // ==========================================================================
+            // PAPAN SKOR & CONFETTI
+            // ==========================================================================
+            function tampilkanHasil(judul, sub) {
+                hentikanSemuaTimer();
+                $('hsTitle').textContent = judul;
+                $('hsSub').textContent = sub;
+
+                var urut = S.pemain.slice().sort(function (a, b) { return b.skor - a.skor; });
+                var juara = urut.length ? urut[0] : null;
+
+                // Metrik ringkas: grid 3 kolom
+                var totalPoin = 0, tertinggi = 0, jumlahPemain = S.pemain.length;
+                S.pemain.forEach(function (p) { totalPoin += p.skor; if (p.skor > tertinggi) tertinggi = p.skor; });
+                var rata = jumlahPemain ? Math.round(totalPoin / jumlahPemain) : 0;
+
+                var m = $('hsMetrics'); m.innerHTML = '';
+                [
+                    { v: tertinggi, l: 'Poin tertinggi' },
+                    { v: rata, l: 'Rata-rata poin' },
+                    { v: jumlahPemain, l: 'Jumlah pemain' }
+                ].forEach(function (x) {
+                    var c = el('div', 'metric');
+                    var v = el('div', 'mv'); v.textContent = x.v;
+                    var l = el('div', 'ml'); l.textContent = x.l;
+                    c.appendChild(v); c.appendChild(l);
+                    m.appendChild(c);
+                });
+
+                var r = $('hsRanks'); r.innerHTML = '';
+                var juaraSeri = false;
+                if (urut.length > 1 && urut[0].skor === urut[1].skor) juaraSeri = true;
+
+                // Tentukan pemain dengan poin paling rendah (kalah) untuk hukuman Truth or Dare
+                var skorTerendah = urut.length ? urut[urut.length - 1].skor : 0;
+                var semuaSama = urut.length > 1 && urut[0].skor === skorTerendah;
+                var daftarKalah = (urut.length >= 2)
+                    ? urut.filter(function (p) { return p.skor === skorTerendah; })
+                    : [];
+
+                urut.forEach(function (p, i) {
+                    var isFirst = (i === 0 && !juaraSeri);
+                    var isLast = (!semuaSama && urut.length >= 2 && p.skor === skorTerendah);
+                    var cls = 'rank' + (isFirst ? ' first' : (isLast ? ' last' : ''));
+                    var row = el('div', cls);
+                    var pos = el('div', 'pos'); pos.textContent = (i + 1);
+                    var nm = el('div', 'rn'); nm.textContent = p.nama;
+                    var sc = el('div', 'rs'); sc.innerHTML = esc(p.skor) + '<small>poin</small>';
+                    row.appendChild(pos); row.appendChild(nm); row.appendChild(sc);
+                    r.appendChild(row);
+                });
+
+                // Tampilkan kotak hukuman Truth or Dare bagi pemain kalah / poin terendah
+                var todBox = $('hsTodBox');
+                if (daftarKalah.length > 0) {
+                    var namaKalah = daftarKalah.map(function (p) { return p.nama; }).join(', ');
+                    $('hsTodTitle').textContent = semuaSama
+                        ? 'Skor Seri! Semua Kena Truth or Dare'
+                        : 'Hukuman untuk ' + namaKalah;
+                    $('hsTodDesc').textContent = semuaSama
+                        ? 'Karena semua pemain punya poin yang sama (' + skorTerendah + ' poin), pilih satu hukuman Truth or Dare!'
+                        : namaKalah + ' mendapat poin paling rendah (' + skorTerendah + ' poin). Siap terima Truth or Dare?';
+                    S._hasilTodNama = namaKalah;
+                    S._hasilTodPesan = semuaSama
+                        ? 'Semua seri di ' + skorTerendah + ' poin! Pilih Truth atau Dare:'
+                        : namaKalah + ' mendapat poin paling rendah (' + skorTerendah + ' poin)! Pilih hukumanmu:';
+                    todBox.style.display = 'block';
+                } else {
+                    todBox.style.display = 'none';
+                }
+
+                if (juaraSeri) {
+                    $('hsSub').textContent = sub + ' Skor teratas seri, tidak ada juara tunggal.';
+                }
+
+                tampil('hasil', judul, 'Papan skor sesi ini', true);
+
+                if (juara && !juaraSeri && juara.skor > 0) {
+                    sfx('menang');
+                    setTimeout(function () { ledakanConfetti(); }, 220);
+                }
+            }
+
+            function ledakanConfetti() {
+                var cv = $('confetti');
+                var ctx = cv.getContext('2d');
+                if (!ctx) return;
+                cv.style.display = 'block';
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var W = cv.clientWidth, H = cv.clientHeight;
+                cv.width = W * dpr; cv.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                var warna = ['#6366F1', '#8B5CF6', '#10B981', '#F43F5E', '#F59E0B', '#38BDF8', '#EC4899'];
+                var parts = [];
+                for (var i = 0; i < 90; i++) {
+                    parts.push({
+                        x: Math.random() * W,
+                        y: -20 - Math.random() * H * 0.5,
+                        w: 5 + Math.random() * 7,
+                        h: 7 + Math.random() * 10,
+                        vy: 2.2 + Math.random() * 3.4,
+                        vx: -1.4 + Math.random() * 2.8,
+                        rot: Math.random() * Math.PI,
+                        vr: -0.14 + Math.random() * 0.28,
+                        c: warna[acak(warna.length)]
+                    });
+                }
+                var mulaiWaktu = Date.now();
+                function frame() {
+                    ctx.clearRect(0, 0, W, H);
+                    var hidup = false;
+                    for (var i = 0; i < parts.length; i++) {
+                        var p = parts[i];
+                        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.035;
+                        if (p.y < H + 30) hidup = true;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.fillStyle = p.c;
+                        ctx.globalAlpha = .92;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    }
+                    if (hidup && Date.now() - mulaiWaktu < 4200) { requestAnimationFrame(frame); }
+                    else { ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
+                }
+                frame();
+            }
+
+            // ==========================================================================
+            // IKATAN PERISTIWA
+            // ==========================================================================
+            function ikatPeristiwa() {
+
+                // --- navbar
+                $('btnMenu').addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    var m = $('menu');
+                    m.classList.toggle('open');
+                    $('btnMenu').setAttribute('aria-expanded', m.classList.contains('open') ? 'true' : 'false');
+                });
+                document.addEventListener('click', function () {
+                    $('menu').classList.remove('open');
+                    $('btnMenu').setAttribute('aria-expanded', 'false');
+                });
+                $('menu').addEventListener('click', function (ev) { ev.stopPropagation(); });
+
+                $('menu').querySelectorAll('button').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        var act = b.getAttribute('data-act');
+                        $('menu').classList.remove('open');
+                        $('btnMenu').setAttribute('aria-expanded', 'false');
+                        sfx('tap');
+                        if (act === 'home') keMenuUtama();
+                        else if (act === 'aturan') bukaAturan();
+                        else if (act === 'getar') {
+                            S.getar = !S.getar;
+                            $('txtGetar').textContent = 'Getar: ' + (S.getar ? 'Aktif' : 'Nonaktif');
+                            vib(40);
+                            toast(S.getar ? 'Getar dinyalakan.' : 'Getar dimatikan.');
+                        }
+                        else if (act === 'reset') {
+                            if (S.game === 'ulartangga') { mulaiUlarTangga(); return; }
+                            hentikanSemuaTimer();
+                            S.pemain.forEach(function (p) { p.skor = 0; });
+                            S.abc = S.imp = S.gb = null;
+                            S.lewatSisa = 3;
+                            toast('Sesi direset. Semua skor kembali nol.');
+                        }
+                        else if (act === 'ulang') {
+                            if (!S.game) { toast('Belum ada game yang dipilih.'); return; }
+                            if (S.pemain.length === 0) { toast('Isi pemainnya dulu.'); bukaSetup(S.game); return; }
+                            mulaiGameTerpilih();
+                        }
+                    });
+                });
+
+                $('btnSound').addEventListener('click', function () {
+                    S.suara = !S.suara;
+                    var ic = $('icoSound');
+                    if (S.suara) {
+                        ic.innerHTML = '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>';
+                        audioCtx(); sfx('tap');
+                        toast('Suara dinyalakan.');
+                    } else {
+                        ic.innerHTML = '<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>';
+                        toast('Suara dimatikan.');
+                    }
+                });
+
+                $('btnTheme').addEventListener('click', function () {
+                    var html = document.documentElement;
+                    var isDark = html.getAttribute('data-theme') === 'dark';
+                    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+                    var ic = $('icoTheme');
+                    if (isDark) {
+                        ic.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+                    } else {
+                        ic.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>';
+                    }
+                    try { window.localStorage.setItem(KUNCI_TEMA, html.getAttribute('data-theme')); } catch (e) { }
+                    sfx('tap');
+                });
+
+                $('btnBack').addEventListener('click', function () {
+                    hentikanSemuaTimer();
+                    // Kembali ke menu utama. Skor dan daftar pemain tetap aman di memori,
+                    // jadi tidak ada progres yang hilang saat pemain menekan tombol kembali.
+                    keMenuUtama();
+                });
+
+                // --- home
+                $('gc-abc5').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('abc5'); });
+                $('gc-impostor').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('impostor'); });
+                $('gc-tebakgambar').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('tebakgambar'); });
+                $('gc-ulartangga').addEventListener('click', function () { audioCtx(); sfx('tap'); bukaSetup('ulartangga'); });
+                $('utRoll').addEventListener('click', lemparUt);
+                $('utAgain').addEventListener('click', mulaiUlarTangga);
+                $('todTruth').addEventListener('click', function () {
+                    sfx('tap'); $('todTruth').classList.add('on'); $('todDare').classList.remove('on');
+                    $('todPrompt').textContent = TOD_TRUTH[acak(TOD_TRUTH.length)];
+                });
+                $('todDare').addEventListener('click', function () {
+                    sfx('tap'); $('todDare').classList.add('on'); $('todTruth').classList.remove('on');
+                    $('todPrompt').textContent = TOD_DARE[acak(TOD_DARE.length)];
+                });
+                $('todDone').addEventListener('click', function () { sfx('tap'); tutupToD(); });
+                $('btnCara').addEventListener('click', function () { sfx('tap'); bukaAturan(); });
+
+                // --- setup
+                $('btnTambah').addEventListener('click', tambahPemain);
+                $('inpNama').addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); tambahPemain(); } });
+                $('inpNama').addEventListener('input', tutupKonfirmasi);
+
+                // --- grup tersimpan
+                $('btnSimpanGrup').addEventListener('click', simpanGrup);
+                $('inpNamaGrup').addEventListener('keydown', function (ev) {
+                    if (ev.key === 'Enter') { ev.preventDefault(); simpanGrup(); }
+                });
+                $('segRonde').querySelectorAll('button').forEach(function (b) {
+                    b.addEventListener('click', function () {
+                        S.rondeTotal = Number(b.getAttribute('data-v'));
+                        sinkronSegRonde(); sfx('tap');
+                    });
+                });
+                $('btnMulai').addEventListener('click', function () {
+                    var min = (setupKontek === 'impostor') ? 4 : (setupKontek === 'abc5' || setupKontek === 'ulartangga' ? 2 : 1);
+                    if (S.pemain.length < min) { toast('Butuh minimal ' + min + ' pemain.'); return; }
+                    sfx('pindah'); vib(60);
+                    mulaiGameTerpilih();
+                });
+
+                // --- abc
+                $('btnAcakHuruf').addEventListener('click', acakHurufAbc);
+                $('btnAbcLanjut').addEventListener('click', lanjutRondeAbc);
+
+                // --- impostor
+                var rb = $('revealBox');
+                ['pointerdown', 'touchstart'].forEach(function (ev) {
+                    rb.addEventListener(ev, function (e) {
+                        if (ev === 'touchstart') e.preventDefault();
+                        bukaKata();
+                    }, { passive: false });
+                });
+                ['pointerup', 'pointercancel', 'pointerleave', 'touchend', 'touchcancel'].forEach(function (ev) {
+                    rb.addEventListener(ev, function () { if ($('revealBox').classList.contains('show')) tutupKata(); });
+                });
+                rb.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); bukaKata(); } });
+                rb.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); tutupKata(); } });
+
+                $('btnHoLanjut').addEventListener('click', function () { sfx('tap'); operImpostor(); });
+                $('btnKeVote').addEventListener('click', function () { sfx('pindah'); layarVote(); });
+                $('btnAcakUlang').addEventListener('click', function () {
+                    acakUrutanBicara();
+                    gambarUrutanBicara();
+                    sfx('tap'); vib(40);
+                });
+                $('btnTambahWaktu').addEventListener('click', function () {
+                    if (timers.dk) clearInterval(timers.dk);
+                    var wrap = $('dkTimer'); wrap.classList.remove('warn', 'danger');
+                    // Sengaja 60 detik sekali pakai. Konstanta IMP_DISKUSI tidak diubah supaya
+                    // ronde berikutnya tetap memakai durasi normal 3 menit.
+                    jalanTimer('dk', 60, $('dkNum'), $('dkBar'), wrap, formatMenit, null, function () {
+                        sfx('habis'); vib([120, 80, 120]);
+                        toast('Waktu diskusi habis. Saatnya voting.');
+                        layarVote();
+                    });
+                    toast('Ditambah 1 menit.');
+                });
+                $('btnVote').addEventListener('click', function () { sfx('pindah'); bukaHasilVoting(); });
+                $('btnImpLagi').addEventListener('click', function () { sfx('tap'); lanjutImpostor(); });
+
+                // --- tebak gambar
+                $('btnGbBukaKunci').addEventListener('click', bukaKunciJawabanGambar);
+                $('btnGbLanjut').addEventListener('click', lanjutRondeGambar);
+
+                // --- hasil
+                $('btnHasilTod').addEventListener('click', function () {
+                    sfx('tap');
+                    bukaToD(S._hasilTodNama || 'Pemain Kalah', S._hasilTodPesan, 'Selesai Hukuman');
+                });
+                $('btnMainLagi').addEventListener('click', function () {
+                    if (!S.game) { keMenuUtama(); return; }
+                    sfx('pindah');
+                    if (S.pemain.length === 0) { bukaSetup(S.game); return; }
+                    mulaiGameTerpilih();
+                });
+                $('btnKeMenu').addEventListener('click', function () { sfx('tap'); keMenuUtama(); });
+
+                // --- aturan (overlay)
+                $('btnAturanBalik').addEventListener('click', function () { sfx('tap'); tutupAturan(); });
+                $('btnAturanTutup').addEventListener('click', function () { sfx('tap'); tutupAturan(); });
+                $('ov-aturan').addEventListener('click', function (ev) {
+                    if (ev.target === $('ov-aturan')) tutupAturan();
+                });
+
+                // buka kunci audio pada sentuhan pertama
+                var unlock = function () {
+                    audioCtx();
+                    document.removeEventListener('touchstart', unlock);
+                    document.removeEventListener('click', unlock);
+                };
+                document.addEventListener('touchstart', unlock, { once: true });
+                document.addEventListener('click', unlock, { once: true });
+            }
+
+            // ================================================================
+            // FOTO PEMAIN — disimpan di localStorage sebagai base64 Data URL
+            // ================================================================
+            var KUNCI_FOTO = 'nongkrong_foto_v1';
+            function bacaFotoDB() {
+                if (!grupTersedia) return {};
+                try { var d = JSON.parse(window.localStorage.getItem(KUNCI_FOTO)); return (d && typeof d === 'object' && !Array.isArray(d)) ? d : {}; } catch (e) { return {}; }
+            }
+            function simpanFotoDB(nama, dataUrl) {
+                if (!grupTersedia) return;
+                try { var db = bacaFotoDB(); db[nama.toLowerCase()] = dataUrl; window.localStorage.setItem(KUNCI_FOTO, JSON.stringify(db)); } catch (e) { }
+            }
+            function ambilFotoDB(nama) { var db = bacaFotoDB(); return db[nama.toLowerCase()] || null; }
+            /** Setelah menambah pemain, coba isi foto dari DB jika ada */
+            function isiAutoFoto() {
+                S.pemain.forEach(function (p) { if (!p.foto) { var f = ambilFotoDB(p.nama); if (f) p.foto = f; } });
+            }
+
+            // ================================================================
+            // TRUTH OR DARE — bank konten lokal (tanpa backend)
+            // ================================================================
+            var TOD_TRUTH = [
+                'Apa hal paling memalukan yang pernah kamu lakukan di depan umum?',
+                'Siapa orang di ruangan ini yang paling sering kamu stalking di medsos?',
+                'Kapan terakhir kali kamu menangis dan kenapa?',
+                'Apa kebohongan terbesar yang pernah kamu katakan ke orangtua?',
+                'Siapa mantan yang masih kamu kangen?',
+                'Apa kebiasaan aneh yang kamu lakukan sendirian?',
+                'Pernahkah kamu berbicara sendiri? Tentang apa?',
+                'Apa makanan paling aneh yang pernah kamu coba?',
+                'Siapa di ruangan ini yang menurut kamu paling menarik?',
+                'Apa rahasia yang belum pernah kamu ceritakan ke siapapun?',
+                'Kalau harus memilih satu orang di sini buat jadi sahabat selamanya, siapa?',
+                'Apa hal yang paling kamu sesali?',
+                'Pernah nggak kamu baca chat orang tanpa izin? Punya siapa?',
+                'Apa yang bikin kamu paling insecure?',
+                'Kalau besok dunia kiamat, kamu mau ngapain hari ini?',
+                'Siapa guru/dosen yang paling kamu benci? Kenapa?',
+                'Apa impian masa kecilmu yang belum tercapai?',
+                'Pernah naksir teman sendiri? Siapa?',
+                'Apa hal terbodoh yang pernah kamu lakukan karena cinta?',
+                'Kalau jadi orang lain sehari, mau jadi siapa?',
+                'Apa lagu yang selalu bikin kamu nangis?',
+                'Pernah bohong bilang sakit biar nggak masuk kerja/sekolah?',
+                'Apa kebiasaan kamu yang paling bikin orang kesal?',
+                'Siapa orang yang kamu harap ada di sini sekarang?',
+                'Apa yang kamu lakukan kalau nemu dompet berisi 10 juta di jalan?',
+                'Pernah ketahuan ngegosip? Tentang siapa?',
+                'Apa mimpi paling aneh yang pernah kamu alami?',
+                'Berapa lama waktu terlama kamu nggak mandi?',
+                'Apa hal yang kamu takutkan tapi nggak mau orang lain tahu?',
+                'Siapa di ruangan ini yang menurutmu paling cocok jadi pasanganmu?'
+            ];
+            var TOD_DARE = [
+                'Telepon kontak terakhir di HP-mu dan bilang "Aku kangen."',
+                'Buat status IG/WA yang absurd dan tahan 5 menit.',
+                'Tiru gaya bicara pemain di sebelah kananmu selama 1 menit.',
+                'Nyanyi satu bait lagu anak-anak dengan gaya opera.',
+                'Kirim voice note "Aku suka kamu" ke kontak acak.',
+                'Joget TikTok di depan semua orang selama 30 detik.',
+                'Makan sesuatu dengan mata tertutup (yang dipilihkan teman).',
+                'Bicara pakai logat Jawa/Sunda/Batak selama 2 menit ke depan.',
+                'Foto selfie dengan ekspresi paling jelek lalu jadikan PP 5 menit.',
+                'Push up 10 kali sekarang.',
+                'Pura-pura jadi reporter TV dan wawancara pemain lain.',
+                'Baca chat terakhirmu di grup keluarga dengan keras.',
+                'Tiru gaya makan kucing.',
+                'Peragakan adegan film favorit tanpa suara.',
+                'Ketawa keras selama 15 detik tanpa berhenti.',
+                'Buat pantun untuk pemain di sebelah kirimu.',
+                'Minta maaf ke semua orang di ruangan satu per satu.',
+                'Bicara tanpa huruf A selama 1 menit.',
+                'Tiru suara hewan bebek dan ayam bergantian.',
+                'Gendong orang di sebelahmu selama 5 detik.',
+                'Screenshot percakapan terakhirmu dan tunjukkan ke semua orang.',
+                'Ceritakan momen paling memalukan dengan gaya presenter berita.',
+                'Pakai baju terbalik selama 3 putaran ke depan.',
+                'Bernyanyi sambil garuk-garuk kepala.',
+                'Buat rap dadakan tentang nongkrong malam ini.',
+                'Pegang telinga dan lompat 5 kali sambil bilang "kwak kwak".',
+                'Kirim "Aku serius, kita perlu bicara" ke teman yang nggak di sini.',
+                'Cium tangan pemain yang posisinya paling dekat denganmu di papan.',
+                'Bertingkah seperti robot selama 1 menit.',
+                'Buat wajah melas dan minta salah satu pemain beliin minum.'
+            ];
+            var todResolve = null;
+            function bukaToD(who, pesanKustom, labelTombol) {
+                return new Promise(function (resolve) {
+                    todResolve = resolve;
+                    $('todWho').textContent = pesanKustom || (who + ' kena ular! Pilih hukumanmu:');
+                    $('todPrompt').textContent = 'Pilih Truth atau Dare dulu.';
+                    $('todDone').textContent = labelTombol || 'Selesai, Lanjut Main';
+                    $('todTruth').classList.remove('on'); $('todDare').classList.remove('on');
+                    $('todOverlay').classList.add('open');
+                });
+            }
+            function tutupToD() { $('todOverlay').classList.remove('open'); if (todResolve) { todResolve(); todResolve = null; } }
+
+            // ================================================================
+            // ULAR TANGGA — engine
+            // ================================================================
+            var utColors = ['#6366F1', '#F43F5E', '#10B981', '#F59E0B', '#0EA5E9', '#A855F7', '#EC4899', '#14B8A6'];
+            function koordinatUt(n) {
+                if (!n) return { x: 25, y: 525 };
+                var r = Math.floor((n - 1) / 10), c = (n - 1) % 10;
+                return { x: (r % 2 ? 9 - c : c) * 50 + 25, y: (9 - r) * 50 + 25 };
+            }
+            function papanUtBaru() {
+                var candidates = [];
+                for (var a = 2; a < 99; a++) for (var b = a + 12; b < 100 && b <= a + 38; b++) candidates.push([a, b]);
+                var used = {}, map = {}, pairs = kocok(candidates);
+                for (var i = 0; i < pairs.length && Object.keys(map).length < 10; i++) {
+                    var p = pairs[i];
+                    if (used[p[0]] || used[p[1]]) continue;
+                    var up = Object.keys(map).length < 5;
+                    map[up ? p[0] : p[1]] = up ? p[1] : p[0];
+                    used[p[0]] = used[p[1]] = true;
+                }
+                return map;
+            }
+            /** Aturan baru: melebihi 100 → mundur sejumlah kelebihan */
+            function tujuanUt(pos, dice) {
+                var target = pos + dice;
+                if (target > 100) return 100 - (target - 100);
+                return target;
+            }
+            function daduUt(n) {
+                var dots = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+                $('utDie').innerHTML = '<svg viewBox="0 0 60 60" aria-hidden="true">' + dots[n].map(function (p) { return '<circle cx="' + (14 + p % 3 * 16) + '" cy="' + (14 + Math.floor(p / 3) * 16) + '" r="5" fill="currentColor"/>'; }).join('') + '</svg>';
+                $('utDie').setAttribute('aria-label', 'Dadu ' + n);
+            }
+            function gambarPapanUt() {
+                var html = '<svg viewBox="0 0 500 550" role="img" aria-label="Papan Ular Tangga, 1 sampai 100"><defs>';
+                // Clip definitions for photo tokens
+                S.pemain.forEach(function (pl, i) { html += '<clipPath id="utClip' + i + '"><circle r="9"/></clipPath>'; });
+                html += '</defs><title>Papan Ular Tangga</title>';
+                for (var n = 1; n <= 100; n++) {
+                    var p = koordinatUt(n);
+                    html += '<rect x="' + (p.x - 25) + '" y="' + (p.y - 25) + '" width="50" height="50" fill="' + (n === 100 ? '#10B981' : (Math.floor((n - 1) / 10) + (n - 1) % 10) % 2 ? '#EEF2FF' : '#FFFFFF') + '" stroke="#CBD5E1" stroke-width=".75"/><text x="' + (p.x - 19) + '" y="' + (p.y - 10) + '" font-size="11.5" font-weight="700" fill="' + (n === 100 ? '#FFFFFF' : '#475569') + '">' + n + '</text>';
+                }
+                Object.keys(S.ut.map).forEach(function (from) {
+                    var to = S.ut.map[from], a = koordinatUt(Number(from)), b = koordinatUt(to);
+                    html += '<g><title>' + (to > from ? 'Tangga ' : 'Ular ') + from + ' ke ' + to + '</title>';
+                    if (to > from) {
+                        var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), px = -dy / len * 7, py = dx / len * 7;
+                        [-1, 1].forEach(function (s) { html += '<path d="M' + (a.x + s * px) + ',' + (a.y + s * py) + ' L' + (b.x + s * px) + ',' + (b.y + s * py) + '" stroke="#059669" stroke-width="4" stroke-linecap="round"/>'; });
+                        for (var t = .08; t < 1; t += .14) html += '<path d="M' + (a.x + dx * t - px) + ',' + (a.y + dy * t - py) + ' l' + (px * 2) + ',' + (py * 2) + '" stroke="#34D399" stroke-width="3"/>';
+                    } else {
+                        var path = 'M' + a.x + ',' + a.y + ' C' + (a.x + 45) + ',' + (a.y + 35) + ' ' + (b.x - 45) + ',' + (b.y - 35) + ' ' + b.x + ',' + b.y;
+                        html += '<path d="' + path + '" fill="none" stroke="#F43F5E" stroke-width="11" stroke-linecap="round"/><path d="' + path + '" fill="none" stroke="#FDA4AF" stroke-width="3" stroke-dasharray="2 10"/><ellipse cx="' + a.x + '" cy="' + a.y + '" rx="10" ry="8" fill="#E11D48"/><circle cx="' + (a.x - 3) + '" cy="' + (a.y - 2) + '" r="2" fill="#FFFFFF"/><circle cx="' + (a.x + 3) + '" cy="' + (a.y - 2) + '" r="2" fill="#FFFFFF"/>';
+                    }
+                    html += '</g>';
+                });
+                html += '<text x="145" y="537" font-size="12" font-weight="600" fill="#64748B">START \u00b7 menuju petak 100</text>';
+                // Pion: foto jika ada, fallback nomor berwarna
+                S.pemain.forEach(function (pl, i) {
+                    html += '<g id="utToken' + i + '" class="ut-token">';
+                    if (pl.foto) {
+                        html += '<circle r="10" fill="' + utColors[i] + '" stroke="white" stroke-width="2"/><image href="' + pl.foto + '" x="-9" y="-9" width="18" height="18" clip-path="url(#utClip' + i + ')" preserveAspectRatio="xMidYMid slice"/><circle r="9" fill="none" stroke="white" stroke-width="2"/>';
+                    } else {
+                        html += '<circle r="9" fill="' + utColors[i] + '" stroke="white" stroke-width="2"/><text text-anchor="middle" y="3.5" font-size="10" font-weight="800" fill="white">' + (i + 1) + '</text>';
+                    }
+                    html += '</g>';
+                });
+                $('utBoard').innerHTML = html + '</svg>';
+                renderUt();
+            }
+            function renderUt() {
+                var u = S.ut;
+                S.pemain.forEach(function (pl, i) {
+                    var p = koordinatUt(u.pos[i]), same = [];
+                    u.pos.forEach(function (n, j) { if (n === u.pos[i]) same.push(j); });
+                    var k = same.indexOf(i), dx = same.length > 1 ? (k % 3 - 1) * 11 : 0, dy = same.length > 1 ? Math.floor(k / 3) * 10 : 0;
+                    $('utToken' + i).style.transform = 'translate(' + (p.x + dx) + 'px,' + (p.y + dy) + 'px)';
+                });
+                var turnLabel = u.winner !== null ? S.pemain[u.winner].nama + ' menang!' :
+                    (u.masuk[u.turn] ? 'Giliran ' + S.pemain[u.turn].nama : S.pemain[u.turn].nama + ' \u2014 lempar 6 untuk masuk papan');
+                $('utTurn').textContent = turnLabel;
+                $('utRoll').disabled = u.busy || u.winner !== null;
+                $('utPlayers').innerHTML = S.pemain.map(function (p, i) {
+                    var avHtml = p.foto ? '<img src="' + p.foto + '" style="width:22px;height:22px;border-radius:50%;object-fit:cover;margin-right:6px;vertical-align:middle">' : '<span class="ut-dot" style="background:' + utColors[i] + '">' + (i + 1) + '</span>';
+                    return '<div class="ut-player' + (i === u.turn ? ' active' : '') + '">' + avHtml + '<b>' + esc(p.nama) + '</b><br>' + (u.masuk[i] ? 'Posisi ' + u.pos[i] + ' / 100' : 'Belum masuk papan') + '</div>';
+                }).join('');
+            }
+            function mulaiUlarTangga() {
+                if (S.pemain.length < 2 || S.pemain.length > 8) { bukaSetup('ulartangga'); return; }
+                isiAutoFoto();
+                hentikanSemuaTimer();
+                var map = papanUtBaru();
+                if (S.ut && JSON.stringify(map) === JSON.stringify(S.ut.map)) { var keys = Object.keys(map), key = keys[0], val = map[key]; delete map[key]; map[val] = Number(key); }
+                S.ut = { map: map, pos: S.pemain.map(function () { return 0; }), masuk: S.pemain.map(function () { return false; }), turn: 0, busy: false, winner: null };
+                S.pemain.forEach(function (p) { p.skor = 0; });
+                $('utDie').classList.remove('rolling'); daduUt(1);
+                $('utStatus').textContent = 'Papan baru siap. Semua pemain harus mendapat angka 6 untuk masuk papan.';
+                tampil('ulartangga', 'Ular Tangga', 'Papan acak \u00b7 2\u20138 pemain'); gambarPapanUt();
+            }
+            async function lemparUt() {
+                var u = S.ut;
+                if (!u || u.busy || u.winner !== null || layarAktif !== 'ulartangga') return;
+                u.busy = true; renderUt();
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, reduced ? 0 : ms); }); }
+                function valid() { return S.ut === u && layarAktif === 'ulartangga'; }
+                var die = $('utDie'), who = S.pemain[u.turn].nama;
+                try {
+                    die.classList.add('rolling');
+                    for (var i = 0; i < 10; i++) { if (!valid()) return; daduUt(acak(6) + 1); sfx('tap'); await wait(85); }
+                    if (!valid()) return;
+                    die.classList.remove('rolling'); var dice = acak(6) + 1; daduUt(dice); vib(60);
+
+                    // Belum masuk papan: harus dapat 6
+                    if (!u.masuk[u.turn]) {
+                        if (dice === 6) {
+                            u.masuk[u.turn] = true;
+                            u.pos[u.turn] = 1;
+                            $('utStatus').textContent = who + ' mendapat 6! Masuk papan di petak 1.';
+                            sfx('benar'); renderUt();
+                        } else {
+                            $('utStatus').textContent = who + ' mendapat ' + dice + '. Butuh angka 6 untuk masuk papan.';
+                            sfx('salah');
+                        }
+                        await wait(600); if (!valid()) return;
+                        u.turn = (u.turn + 1) % S.pemain.length;
+                        renderUt();
+                        return;
+                    }
+
+                    var start = u.pos[u.turn], target = tujuanUt(start, dice);
+                    var bounced = (start + dice) > 100;
+                    if (bounced) {
+                        $('utStatus').textContent = who + ' mendapat ' + dice + '. Melebihi 100, mundur ke ' + target + '.';
+                    } else {
+                        $('utStatus').textContent = who + ' mendapat ' + dice + '.';
+                    }
+
+                    // Bergerak maju per petak
+                    if (target >= start) {
+                        while (u.pos[u.turn] < target) { await wait(190); if (!valid()) return; u.pos[u.turn]++; renderUt(); }
+                    } else {
+                        // Maju ke 100 dulu, lalu mundur
+                        while (u.pos[u.turn] < 100) { await wait(190); if (!valid()) return; u.pos[u.turn]++; renderUt(); }
+                        await wait(250);
+                        while (u.pos[u.turn] > target) { await wait(190); if (!valid()) return; u.pos[u.turn]--; renderUt(); }
+                    }
+
+                    // Cek ular/tangga
+                    if (u.map[target]) {
+                        await wait(350); if (!valid()) return;
+                        var dest = u.map[target];
+                        if (dest < target) {
+                            // Kena ular → Truth or Dare!
+                            $('utStatus').textContent = who + ' terkena ular ' + target + ' ke ' + dest + '! Truth or Dare!';
+                            sfx('salah');
+                            u.pos[u.turn] = dest; renderUt();
+                            await bukaToD(who);
+                            if (!valid()) return;
+                        } else {
+                            $('utStatus').textContent = who + ' naik tangga ' + target + ' ke ' + dest + '.';
+                            u.pos[u.turn] = dest; renderUt(); sfx('benar');
+                        }
+                        await wait(550); if (!valid()) return;
+                    }
+
+                    if (u.pos[u.turn] === 100) { u.winner = u.turn; $('utStatus').textContent = who + ' mencapai 100 dan memenangkan permainan!'; sfx('menang'); if (!reduced) ledakanConfetti(); }
+                    else u.turn = (u.turn + 1) % S.pemain.length;
+                } finally {
+                    if (S.ut === u) { u.busy = false; die.classList.remove('rolling'); if (layarAktif === 'ulartangga') renderUt(); }
+                }
+            }
+
+            function mulaiGameTerpilih() {
+                if (S.game === 'ulartangga') { mulaiUlarTangga(); return; }
+                if (!S.bank) {
+                    toast('Memuat bank konten, mohon tunggu sebentar...');
+                    if (typeof google !== 'undefined' && google.script && google.script.run) {
+                        $('btnMulai').disabled = true;
+                        google.script.run
+                            .withSuccessHandler(function (bank) {
+                                $('btnMulai').disabled = false;
+                                if (bank) {
+                                    S.bank = bank;
+                                    isiAturan();
+                                    mulaiGameTerpilih();
+                                } else {
+                                    toast('Gagal mengambil data. Muat ulang halaman.');
+                                }
+                            })
+                            .withFailureHandler(function () {
+                                $('btnMulai').disabled = false;
+                                toast('Koneksi terganggu. Muat ulang halaman.');
+                            })
+                            .getBankKonten();
+                    } else {
+                        toast('Buka lewat Web App Google Apps Script.');
+                    }
+                    return;
+                }
+                if (S.game === 'abc5') { mulaiAbc(); }
+                else if (S.game === 'impostor') { mulaiImpostor(); }
+                else if (S.game === 'tebakgambar') { mulaiGambar(); }
+                else { keMenuUtama(); }
+            }
+
+            // ---------------------------------------------------------------- GO
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mulai);
+            else mulai();
+
+        })();
+    </script>
+</body>
+
+</html>
